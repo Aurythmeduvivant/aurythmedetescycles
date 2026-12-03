@@ -105,6 +105,24 @@ html,body{height:100%;background:var(--cream);color:var(--text);font-family:'Lat
 .conseil-item{font-size:12px;color:var(--text-mid);line-height:1.6;margin-bottom:4px;}
 .conseil-item:last-child{margin-bottom:0;}
 .conseil-item b{color:var(--teal);font-weight:700;}
+.prem-card{background:var(--white);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--sage-light);}
+.prem-teaser{border:1px solid var(--teal);background:linear-gradient(180deg,var(--white),var(--teal-light));}
+.prem-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px;}
+.prem-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--teal);line-height:1.3;margin-bottom:6px;}
+.prem-list{list-style:none;margin:8px 0 0;}
+.prem-list li{font-size:13px;color:var(--text-mid);line-height:1.55;padding:5px 0;}
+.prem-list b{color:var(--teal);}
+.prem-input{width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:14px;font-family:'Lato',sans-serif;color:var(--text);background:var(--white);outline:none;margin-bottom:10px;}
+.prem-btn{width:100%;margin-top:4px;}
+.prem-msg{font-size:12px;color:#9a4a3a;line-height:1.5;margin:2px 0 8px;}
+.prem-msg:empty{display:none;}
+.prem-note{font-size:11px;color:var(--text-light);font-style:italic;margin-top:8px;line-height:1.5;}
+.prem-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-mid);margin:-2px 0 12px;}
+.prem-lieu{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:6px 0;font-family:'Lato',sans-serif;font-size:13px;color:var(--text);cursor:pointer;}
+.prem-lieu span{display:block;font-size:11px;color:var(--text-light);margin-top:2px;}
+.prem-steps,.prem-ing{margin:6px 0 4px 18px;}
+.prem-steps li,.prem-ing li{font-size:13px;color:var(--text-mid);line-height:1.6;margin-bottom:5px;}
+.prem-audio,.prem-voir,.prem-toutes,.prem-modif{margin-top:10px;padding:10px 14px;font-size:12px;margin-right:6px;}
 .field-block{margin-bottom:14px;}
 .field-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);margin-bottom:7px;}
 .btn-row{display:flex;gap:6px;flex-wrap:wrap;}
@@ -243,6 +261,7 @@ canvas{width:100%!important;}
           <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--sage-dark);" id="conseil-tab-date"></div>
         </div>
         <div class="conseil-block" id="conseil-tab-body" style="margin-bottom:14px;"></div>
+        <div id="premium-zone"></div>
         <div style="background:var(--white);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--sage-light);">
           <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px;">📅 La Lune et les saisons dans ton agenda</div>
           <div style="font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:12px;">Abonne-toi une seule fois : les nouvelles et pleines lunes, les quartiers et les changements de saison apparaissent dans ton agenda habituel, avec un petit conseil.</div>
@@ -300,6 +319,16 @@ canvas{width:100%!important;}
     </div>
   </div>
 </div>
+<div class="modal-bg" id="prem-bg">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-body"></div>
+    <div class="modal-actions"><button class="btn-save" id="prem-close">Fermer</button></div>
+  </div>
+</div>
+<script src="astronomy.min.js"></script>
+<script src="natal.js"></script>
+<script src="premium.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
 const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
@@ -481,6 +510,7 @@ function renderConseilTab(){
   const entry=data[dkey(y,m,d)]||{};
   const body=buildConseil(y,m,d,entry,true);
   document.getElementById('conseil-tab-body').innerHTML=body||`<div class="conseil-item">Reviens noter ta journée dans l'Agenda pour affiner ton conseil du jour.</div>`;
+  if(window.Premium)Premium.render();
 }
 
 function renderCal(){
