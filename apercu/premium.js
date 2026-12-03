@@ -93,7 +93,7 @@ function renderVerrouille(z){
       <li>✨ <b>Rituels</b> de nouvelle et de pleine lune</li>
       <li>🍲 <b>Recettes de saison</b> simples et faciles</li>
     </ul>
-    ${messageCode?'':`<a class="btn-save prem-btn" style="display:block;text-align:center;text-decoration:none;margin-top:14px;" href="https://aurythmeduvivant.github.io/aurythmedetescycles/decouvrir/">Découvrir l'espace</a>`}
+    ${`<a class="btn-save prem-btn" style="display:block;text-align:center;text-decoration:none;margin-top:14px;" href="https://aurythmeduvivant.github.io/aurythmedetescycles/decouvrir/">${messageCode?'Renouveler mon accès':'Découvrir l\'espace'}</a>`}
     <div class="field-label" style="margin-top:16px;">J'ai déjà un code</div>
     <input id="prem-code" class="prem-input" placeholder="ARDV-XXXX-XXXX" autocomplete="off" autocapitalize="characters" value="${esc(get(LS_CODE)||'')}">
     ${messageCode?`<div class="prem-msg">${esc(messageCode)}</div>`:''}
