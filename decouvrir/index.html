@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton espace personnel · Au Rythme de tes Cycles</title>
+<meta name="description" content="Ta Lune lue dans ton thème natal, une sophrologie selon ta phase, des rituels de lune et des recettes de saison, chaque jour dans ton agenda des cycles.">
+<link rel="icon" type="image/png" href="../logo192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#8FAF8B;--sage-light:#C8DBC6;--sage-dark:#5a7a56;--teal:#1A5C6E;--teal-light:#E0EEF2;--night:#0D2440;--pearl:#E8DFC8;--cream:#F5F0E8;--white:#FFFDF9;--text:#0D2440;--text-mid:#3A5068;--text-light:#7A96A8;--border:rgba(13,36,64,0.1);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Lato',sans-serif;color:var(--text);background:var(--cream);line-height:1.6;}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--teal);line-height:1.2;}
+.hero{background:var(--night);color:var(--pearl);text-align:center;padding:56px 0 64px;}
+.hero .brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,223,200,0.65);margin-bottom:26px;}
+.hero h1{color:var(--pearl);font-size:40px;margin-bottom:16px;}
+.hero h1 em{font-style:italic;color:var(--sage-light);}
+.hero p{font-size:17px;font-weight:300;max-width:560px;margin:0 auto 30px;color:rgba(232,223,200,0.88);}
+.btn{display:inline-block;background:var(--sage);color:var(--night);text-decoration:none;font-weight:700;font-size:15px;padding:15px 28px;border-radius:30px;letter-spacing:0.3px;}
+.btn.alt{background:var(--teal);color:var(--white);}
+.btn.ghost{background:none;border:1px solid var(--teal);color:var(--teal);}
+section{padding:54px 0;}
+.kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px;text-align:center;}
+section h2{font-size:31px;text-align:center;margin-bottom:28px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.card{background:var(--white);border:1px solid var(--sage-light);border-radius:18px;padding:22px;}
+.card .ico{font-size:26px;margin-bottom:8px;}
+.card h3{font-size:21px;margin-bottom:6px;}
+.card p{font-size:14px;color:var(--text-mid);}
+.quote{background:var(--white);border-left:3px solid var(--sage);border-radius:12px;padding:18px 20px;margin-top:22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--teal);}
+.quote small{display:block;font-family:'Lato',sans-serif;font-style:normal;font-size:12px;color:var(--text-light);margin-top:6px;}
+.steps{counter-reset:s;display:grid;gap:12px;}
+.step{background:var(--white);border-radius:16px;padding:18px 20px 18px 64px;position:relative;border:1px solid var(--border);}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--white);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.step b{color:var(--teal);}
+.step p{font-size:14px;color:var(--text-mid);}
+.about{display:flex;gap:22px;align-items:center;background:var(--white);border-radius:18px;padding:24px;border:1px solid var(--sage-light);}
+.about img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.about p{font-size:15px;color:var(--text-mid);}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;}
+.price{background:var(--white);border:1px solid var(--sage-light);border-radius:20px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;}
+.price.best{border:2px solid var(--teal);position:relative;}
+.price .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--teal);color:var(--white);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+.price h3{font-size:22px;margin-bottom:6px;}
+.price .amount{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;color:var(--night);line-height:1;}
+.price .amount span{font-size:18px;color:var(--text-light);}
+.price .note{font-size:13px;color:var(--text-mid);margin:10px 0 20px;flex:1;}
+.faq details{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+.faq summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:15px;}
+.faq p{font-size:14px;color:var(--text-mid);margin-top:10px;}
+.free{text-align:center;font-size:14px;color:var(--text-mid);margin-top:18px;}
+.free a{color:var(--teal);}
+footer{background:var(--night);color:rgba(232,223,200,0.7);text-align:center;font-size:12px;padding:30px 20px;line-height:1.8;}
+footer a{color:var(--pearl);}
+@media(max-width:600px){.hero h1{font-size:32px;}.cards,.prices{grid-template-columns:1fr;}.about{flex-direction:column;text-align:center;}section h2{font-size:27px;}.price.best{margin-top:8px;}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">☀️ Au Rythme du Vivant · 🌙 Poerava</div>
+    <h1>Vis chaque jour <em>à ton rythme</em>,<br>pas contre lui</h1>
+    <p>Ton agenda des cycles devient ton espace personnel : ta Lune lue dans ton thème natal, une pratique de sophrologie adaptée à ta phase, des rituels de lune et des recettes de saison.</p>
+    <a class="btn" href="#tarifs">Découvrir les formules</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Ce qui t'attend chaque jour</div>
+    <h2>Un accompagnement qui te ressemble</h2>
+    <div class="cards">
+      <div class="card"><div class="ico">🌙</div><h3>Ta Lune personnelle</h3><p>Entre ta date, ton heure et ton lieu de naissance : chaque jour, la Lune est lue dans <b>ton</b> thème, avec une invitation concrète pour ta journée.</p></div>
+      <div class="card"><div class="ico">🧘‍♀️</div><h3>Ta pratique du jour</h3><p>Une sophrologie courte, guidée par ma voix, qui change selon ta phase : te déposer pendant tes règles, rayonner autour de l'ovulation, ralentir en fin de cycle.</p></div>
+      <div class="card"><div class="ico">✨</div><h3>Rituels de lune</h3><p>À la nouvelle lune, tu sèmes ton intention. À la pleine lune, tu libères ce qui pèse. Les rituels apparaissent le jour venu, pas à pas.</p></div>
+      <div class="card"><div class="ico">🍲</div><h3>Recettes de saison</h3><p>Des idées simples et faciles, choisies selon la saison et ta phase du cycle, avec les ingrédients et les étapes. De nouvelles recettes à chaque saison.</p></div>
+    </div>
+    <div class="quote">« Ton corps traverse chaque mois quatre saisons intérieures. Les connaître change tout. »<small>— Poerava</small></div>
+  </div>
+</section>
+
+<section style="background:var(--teal-light);">
+  <div class="wrap">
+    <div class="kicker">Simple comme tout</div>
+    <h2>Comment ça marche</h2>
+    <div class="steps">
+      <div class="step"><b>Choisis ta formule</b><p>Au mois, sans engagement, ou à l'année.</p></div>
+      <div class="step"><b>Reçois ton code</b><p>Il s'affiche juste après ton paiement.</p></div>
+      <div class="step"><b>Entre-le dans ton application</b><p>Dans l'onglet <i>Conseil du jour</i>, au même lien que d'habitude. Tes notes restent là où elles sont.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Qui t'accompagne</div>
+    <h2>Je suis Poerava</h2>
+    <div class="about">
+      <img src="../logo192.png" alt="Au Rythme du Vivant">
+      <p>Sophrologue certifiée RNCP et coach des cycles féminins, j'ai créé <b>Au Rythme du Vivant</b> pour aider les femmes à se reconnecter à leurs rythmes naturels : le cycle menstruel, la Lune, les saisons, le sommeil. Cet espace réunit ce que je partage en séance et dans mon podcast, au creux de ta main, chaque jour.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" style="background:var(--white);">
+  <div class="wrap">
+    <div class="kicker">Les formules</div>
+    <h2>Choisis ton rythme</h2>
+    <div class="prices">
+      <div class="price">
+        <h3>Au mois</h3>
+        <div class="amount">4,90 €<span> / mois</span></div>
+        <div class="note">Sans engagement : tu arrêtes quand tu veux.</div>
+        <a class="btn alt" href="https://www.aurythmeduvivant.fr/premium-mensuel">Je commence au mois</a>
+      </div>
+      <div class="price best">
+        <div class="tag">2 mois offerts</div>
+        <h3>À l'année</h3>
+        <div class="amount">39 €<span> / an</span></div>
+        <div class="note">Un seul paiement pour 12 mois, soit 3,25 € par mois.</div>
+        <a class="btn alt" href="https://www.aurythmeduvivant.fr/premium-annuel">Je choisis l'année</a>
+      </div>
+    </div>
+    <p class="free">Pas encore l'application gratuite ? <a href="../">Ouvre ton agenda des cycles</a></p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="kicker">Tes questions</div>
+    <h2>Questions fréquentes</h2>
+    <details><summary>Est-ce que je garde mes notes ?</summary><p>Oui. L'espace personnel s'ouvre dans la même application, au même lien. Tes notes, tes règles et ton agenda restent exactement où ils sont.</p></details>
+    <details><summary>Je ne connais pas mon heure de naissance</summary><p>Ce n'est pas grave : ta Lune du jour est alors lue à partir de ton signe solaire. Tu pourras ajouter ton heure plus tard si tu la retrouves.</p></details>
+    <details><summary>Ça marche sur iPhone et Android ?</summary><p>Oui, sur tous les téléphones, dans ton navigateur habituel. Tu peux l'ajouter à ton écran d'accueil comme une application.</p></details>
+    <details><summary>Comment j'arrête l'abonnement au mois ?</summary><p>Quand tu veux, sans justification : écris-moi à contact@aurythmeduvivant.fr. Ton accès reste ouvert jusqu'à la fin du mois en cours.</p></details>
+    <details><summary>Mes données de naissance sont-elles partagées ?</summary><p>Non. Ton thème est calculé directement sur ton téléphone et y reste enregistré. Seul le nom de ta ville est envoyé à un service de cartographie, pour retrouver ses coordonnées.</p></details>
+  </div>
+</section>
+
+<footer>
+  Au Rythme du Vivant · Poerava · <a href="mailto:contact@aurythmeduvivant.fr">contact@aurythmeduvivant.fr</a><br>
+  TVA non applicable, article 293 B du CGI<br>
+  Les pratiques proposées ne remplacent pas un avis médical.
+</footer>
+</body>
+</html>
