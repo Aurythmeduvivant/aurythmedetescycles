@@ -54,9 +54,9 @@ async function debloquer(code,silencieux){
     const r=await essayerCode(code);
     if(!r||!r.cle){
       etat='verrouille';
-      if(r&&r.expire){messageCode="Ton accès est arrivé à échéance. Renouvelle-le pour continuer à profiter de ton espace.";}
+      if(r&&r.expire){messageCode="Ton nouveau mois t'attend dans ta boîte mail : touche le bouton « Ouvrir mon espace » de mon dernier message.";}
       else if(r&&r.pasEncore){messageCode="Ce code sera actif à partir du "+r.pasEncore.split('-').reverse().join('/')+".";}
-      else if(silencieux&&get(LS_CODE)){messageCode="Ton code n'est plus actif. Si tu as renouvelé, entre ton nouveau code.";}
+      else if(silencieux&&get(LS_CODE)){messageCode="Ton nouveau mois t'attend dans ta boîte mail : touche le bouton « Ouvrir mon espace » de mon dernier message.";}
       else {messageCode="Ce code ne fonctionne pas. Vérifie-le dans ton mail de confirmation.";}
       render();return;
     }
@@ -93,7 +93,8 @@ function renderVerrouille(z){
       <li>✨ <b>Rituels</b> de nouvelle et de pleine lune</li>
       <li>🍲 <b>Recettes de saison</b> simples et faciles</li>
     </ul>
-    <div class="field-label" style="margin-top:14px;">J'ai un code</div>
+    ${messageCode?'':`<a class="btn-save prem-btn" style="display:block;text-align:center;text-decoration:none;margin-top:14px;" href="https://aurythmeduvivant.github.io/aurythmedetescycles/decouvrir/">Découvrir l'espace</a>`}
+    <div class="field-label" style="margin-top:16px;">J'ai déjà un code</div>
     <input id="prem-code" class="prem-input" placeholder="ARDV-XXXX-XXXX" autocomplete="off" autocapitalize="characters" value="${esc(get(LS_CODE)||'')}">
     ${messageCode?`<div class="prem-msg">${esc(messageCode)}</div>`:''}
     <button class="btn-save prem-btn" id="prem-ok">${etat==='chargement'?'Vérification…':'Débloquer mon espace'}</button>
@@ -257,12 +258,20 @@ function render(){
   const z=document.getElementById('premium-zone');if(!z)return;
   if(etat==='ouvert'&&contenus)renderOuvert(z);else renderVerrouille(z);
 }
+// Lien magique reçu par mail : .../#acces=CODE (le code ne quitte jamais le téléphone)
+let depuisLien=false;
+(function(){
+  const m=(location.hash||'').match(/acces=([A-Za-z0-9-]+)/);
+  if(m){set(LS_CODE,normCode(m[1]));depuisLien=true;
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+})();
 let tente=false;
 window.Premium={render(){
   if(!tente&&get(LS_CODE)){tente=true;debloquer(get(LS_CODE),true);return;}
   render();
 }};
 document.addEventListener('DOMContentLoaded',()=>{
+  if(depuisLien){const t=document.querySelector('.tab[data-tab="conseils"]');if(t)setTimeout(()=>t.click(),2700);}
   const bg=document.getElementById('prem-bg');
   if(bg){bg.addEventListener('click',e=>{if(e.target===bg)bg.classList.remove('open');});
     document.getElementById('prem-close').onclick=()=>bg.classList.remove('open');}
