@@ -32,7 +32,12 @@ html,body{height:100%;background:var(--cream);color:var(--text);font-family:'Lat
 .app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;background:var(--cream);}
 .header{background:var(--night);border-bottom:1px solid rgba(232,223,200,0.15);text-align:center;}
 .header-img{display:none;}
-.header-top{display:flex;align-items:center;justify-content:center;padding:8px 16px;}
+.header-top{display:flex;align-items:center;justify-content:center;padding:8px 16px;position:relative;}
+.help-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1px solid rgba(232,223,200,0.4);background:none;color:rgba(232,223,200,0.8);font-family:'Lato',sans-serif;font-size:12px;font-weight:700;cursor:pointer;}
+.help-list{list-style:none;margin:12px 0 4px;}
+.help-list li{font-size:14px;color:var(--text-mid);line-height:1.55;padding:8px 0;border-bottom:1px solid var(--border);}
+.help-list li:last-child{border-bottom:none;}
+.help-list b{color:var(--teal);}
 .brand-name{display:none;}
 .brand-sub{font-size:9px;font-weight:300;letter-spacing:1.5px;color:rgba(232,223,200,0.6);text-transform:uppercase;white-space:nowrap;}
 /* Splash screen */
@@ -157,74 +162,17 @@ canvas{width:100%!important;}
   <div class="header">
     <div class="header-top">
       <div class="brand-sub" style="margin:0;">☀️ Au Rythme du Vivant · 🌙 Poerava</div>
+      <button class="help-btn" id="help-btn" aria-label="Aide">?</button>
     </div>
   </div>
   <div class="tabs">
-    <button class="tab active" data-tab="guide">Guide</button>
-    <button class="tab" data-tab="cal">Agenda</button>
+    <button class="tab active" data-tab="cal">Agenda</button>
     <button class="tab" data-tab="bilans">Bilans</button>
     <button class="tab" data-tab="conseils">Conseil du jour</button>
     <button class="tab" data-tab="sync">Sauvegarde</button>
   </div>
   <div class="content">
-    <div id="tab-guide" class="guide">
-      <p class="guide-intro">Ce tracker est une invitation à observer, sans jugement. Chaque jour noté est une donnée précieuse sur toi-même — ton énergie, tes rythmes, tes cycles. Laisse-toi surprendre par ce que tu vas découvrir.</p>
-      <div class="cycle-section">
-        <div class="cycle-title"><span>🌙</span> Le cycle du sommeil</div>
-        <div class="cycle-body">
-          <p>Le sommeil n'est pas une absence — c'est un voyage en plusieurs actes.</p>
-          <p>Chaque nuit, ton corps traverse des cycles de 90 minutes environ, alternant sommeil léger, profond et paradoxal. Une nuit complète en contient quatre à six. Interrompre un cycle au mauvais moment, c'est se réveiller dans le brouillard même après huit heures de repos.</p>
-          <p>Le sommeil profond régénère le corps. Le sommeil paradoxal consolide la mémoire émotionnelle. Les deux sont indispensables.</p>
-          <p>Autour de la pleine lune, beaucoup de femmes dorment moins profondément. Ce n'est pas une coïncidence — c'est une sensibilité ancienne que ton corps n'a pas oubliée.</p>
-          <p>Ton chronotype — naturellement du matin ou du soir — est en partie inscrit dans tes gènes. Observer ton sommeil, c'est commencer à te respecter à un niveau très fondamental.</p>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="cycle-section">
-        <div class="cycle-title"><span>☀️</span> Le cycle circadien</div>
-        <div class="cycle-body">
-          <p>En une seule journée, ton corps traverse plusieurs vagues d'énergie. Ce n'est pas de la fatigue — c'est ton rythme naturel.</p>
-          <div class="phase-block"><div class="phase-name">Matin — 6h à 12h</div><div class="phase-text">Clarté mentale et concentration. Le cortisol est à son pic.</div></div>
-          <div class="phase-block"><div class="phase-name">Midi — 12h à 14h</div><div class="phase-text">Transition naturelle. Le corps demande à digérer — nourriture et informations.</div></div>
-          <div class="phase-block"><div class="phase-name">Après-midi — 14h à 18h</div><div class="phase-text">Second souffle, propice aux tâches créatives ou physiques.</div></div>
-          <div class="phase-block"><div class="phase-name">Soir — après 18h</div><div class="phase-text">Temps de descente. Le corps se prépare au repos. Forcer l'énergie coûte plus qu'on ne le croit.</div></div>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="cycle-section">
-        <div class="cycle-title"><span>🌸</span> Le cycle menstruel</div>
-        <div class="cycle-body">
-          <p>Ton corps traverse chaque mois quatre saisons intérieures. Les connaître change tout.</p>
-          <div class="phase-block"><div class="phase-name">Phase menstruelle — J1 à J5</div><div class="phase-text">Ton hiver intérieur. Énergie basse, besoin de calme réel. Temps de perception fine, pas d'échec.</div></div>
-          <div class="phase-block"><div class="phase-name">Phase folliculaire — J6 à J13</div><div class="phase-text">Ton printemps. L'œstrogène monte. Idéal pour démarrer, apprendre, créer.</div></div>
-          <div class="phase-block"><div class="phase-name">Ovulation — J14</div><div class="phase-text">Ton été. Tu rayonnes, tu communiques avec aisance, au sommet de ta puissance.</div></div>
-          <div class="phase-block"><div class="phase-name">Phase lutéale — J15 à J28</div><div class="phase-text">Ton automne. Progression vers le repli. Le corps demande à ralentir — écoute-le.</div></div>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="cycle-section">
-        <div class="cycle-title"><span>🌑</span> Le cycle lunaire</div>
-        <div class="cycle-body">
-          <p>La lune ne se cache pas, elle se transforme. En 29,5 jours elle traverse quatre phases, et ton énergie souvent la suit sans que tu t'en rendes compte.</p>
-          <div class="phase-block"><div class="phase-name">Nouvelle lune</div><div class="phase-text">Temps d'intériorité et de semence. Pose tes intentions, recentre-toi, observe ce qui veut naître en toi.</div></div>
-          <div class="phase-block"><div class="phase-name">Premier quartier</div><div class="phase-text">Un élan. L'énergie monte, l'action devient naturelle. Avance sur ce que tu as semé.</div></div>
-          <div class="phase-block"><div class="phase-name">Pleine lune</div><div class="phase-text">Pic de lumière et d'intensité. Émotions vives, créativité au sommet. Temps d'expression, de clarté, parfois de tension.</div></div>
-          <div class="phase-block"><div class="phase-name">Dernier quartier</div><div class="phase-text">Invitation au lâcher-prise. On récolte, on digère, on libère ce qui n'a plus sa place.</div></div>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="cycle-section">
-        <div class="cycle-title"><span>🌿</span> Le cycle saisonnier</div>
-        <div class="cycle-body">
-          <p>La Terre aussi a ses cycles, et ton corps les ressent plus qu'on ne te l'a appris.</p>
-          <div class="phase-block"><div class="phase-name">Printemps</div><div class="phase-text">Un réveil. L'énergie remonte, l'envie de créer et de commencer revient naturellement.</div></div>
-          <div class="phase-block"><div class="phase-name">Été</div><div class="phase-text">Le temps du plein — lumière longue, énergie expansive, désir de lien et de mouvement.</div></div>
-          <div class="phase-block"><div class="phase-name">Automne</div><div class="phase-text">Transition douce vers l'intérieur. Le corps ralentit, l'intuition s'affine.</div></div>
-          <div class="phase-block"><div class="phase-name">Hiver</div><div class="phase-text">Invitation au repos profond. Ce n'est pas un manque d'énergie — c'est une sagesse du corps.</div></div>
-        </div>
-      </div>
-    </div>
-    <div id="tab-cal" class="cal-wrap" style="display:none;">
+    <div id="tab-cal" class="cal-wrap">
       <div class="month-nav">
         <button class="nav-btn" id="prev-btn">&#8592;</button>
         <div class="month-label">
@@ -333,6 +281,22 @@ canvas{width:100%!important;}
     <div class="modal-actions">
       <button class="btn-cancel" id="modal-cancel">Annuler</button>
       <button class="btn-save" id="modal-save">Enregistrer</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="help-bg">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-date">Comment ça marche ?</div>
+    <ul class="help-list">
+      <li><b>Agenda</b> — touche un jour pour le noter : sommeil, énergie et humeur de 1 à 5, règles oui ou non, ta to-do et une note libre.</li>
+      <li><b>Tes règles</b> — note-les chaque mois : l'agenda prévoit les suivantes pour que tu organises ton mois à l'avance.</li>
+      <li><b>Bilans</b> — tes semaines en un coup d'œil.</li>
+      <li><b>Conseil du jour</b> — une piste simple selon la Lune et la saison.</li>
+      <li><b>Sauvegarde</b> — tes notes restent sur ton téléphone : pense à les sauvegarder de temps en temps.</li>
+    </ul>
+    <div class="modal-actions">
+      <button class="btn-save" id="help-close">J'ai compris</button>
     </div>
   </div>
 </div>
@@ -730,13 +694,18 @@ setInterval(()=>{
   localStorage.setItem('arvv2_backup_latest',JSON.stringify(backup));
 },3600000);
 
+// Aide discrète
+document.getElementById('help-btn').addEventListener('click',()=>document.getElementById('help-bg').classList.add('open'));
+document.getElementById('help-close').addEventListener('click',()=>document.getElementById('help-bg').classList.remove('open'));
+document.getElementById('help-bg').addEventListener('click',(e)=>{if(e.target===document.getElementById('help-bg'))document.getElementById('help-bg').classList.remove('open');});
+
 // Navigation entre les onglets
 document.querySelectorAll('.tab').forEach(tab=>{
   tab.addEventListener('click',()=>{
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     tab.classList.add('active');
     const id=tab.dataset.tab;
-    ['guide','cal','bilans','conseils','sync'].forEach(t=>{
+    ['cal','bilans','conseils','sync'].forEach(t=>{
       document.getElementById('tab-'+t).style.display=(id===t)?'block':'none';
     });
     if(id==='bilans')renderBilans();
