@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Remise à zéro · workbook mobile</title>
 <meta name="claude:search" content="Workbook de développement personnel à remplir sur téléphone, en 11 jours du solstice au 31 décembre, en quatre étapes : faire le point, recâbler, créer ta vie, la discipline douce, puis une lettre à soi-même. Chaque jour s'ouvre à sa date, avec une minute de respiration guidée, des questions à remplir, une roue de la vie interactive, des tableaux en cartes, 21 rêves, des intentions, des trackers et une page qui rassemble toutes les réponses. Une musique zen douce démarre à l'ouverture, avec un réglage du volume. Tons vert forêt, sauge et terracotta, typographie Cormorant Garamond.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Remise à zéro">
+<meta name="theme-color" content="#33503D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +83,22 @@ button{font:inherit;cursor:pointer}
 </div></section>
 <div class="wrap">
 <p class="note" id="hnote">Chaque jour s'ouvre à sa date. Tes réponses restent sur ce téléphone, rien n'est envoyé ailleurs.</p>
+<style>
+.inst{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;position:relative}
+.inst h3{font-size:22px;margin:0 30px 6px 0}
+.inst ol{margin:8px 0 0;padding-left:22px}.inst li{margin:6px 0}
+.inst .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:22px}
+.inst .btn{margin-top:10px}
+.inst .tabs{display:flex;gap:8px;margin-top:8px}
+.inst .tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-weight:700}
+.inst .tabs button.on{background:var(--forest);border-color:var(--forest);color:#F3F0E8}
+</style>
+<div class="inst" id="inst" hidden>
+<button class="x" id="instx" aria-label="Fermer">×</button>
+<h3>Ajoute-moi à ton écran d'accueil</h3>
+<p class="hint">Pour retrouver ton workbook d'un seul geste, chaque jour.</p>
+<div id="instb"></div>
+</div>
 <div id="list"></div>
 <button class="mine" data-go="mes-reponses"><b>Mes réponses</b><small>Tout ce que tu as écrit, réuni sur une page à copier ou garder.</small></button>
 </div>
@@ -356,6 +378,29 @@ const dl=document.createElement('dl');for(const[a,b]of items){const dt=document.
 if(!box.children.length)box.innerHTML='<p class="hint">Tu n\'as encore rien écrit. Tes réponses apparaîtront ici au fil des jours.</p>';
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copié ✓'}catch(e){$('cp').textContent='Copie impossible ici'}};
 $('pr').onclick=()=>{try{window.print()}catch(e){}};
+}
+
+/* aide « écran d'accueil » */
+{
+const ua=navigator.userAgent||'';
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const android=/Android/.test(ua);
+const inapp=/GSA\/|Gmail|FBAN|FBAV|Instagram|Line\/|wv\)|; wv/.test(ua);
+let deferred=null;
+const IOS=`<ol>${inapp?'<li>Ouvre d\'abord cette page dans <b>Safari</b> (icône boussole ou « Ouvrir dans Safari »).</li>':''}<li>Touche le bouton <b>Partager</b> : le carré avec une flèche vers le haut.</li><li>Choisis <b>« Sur l'écran d'accueil »</b>, puis « Ajouter ».</li></ol>`;
+const AND=`<ol>${inapp?'<li>Ouvre d\'abord cette page dans <b>Chrome</b> (menu › « Ouvrir dans Chrome »).</li>':''}<li>Touche les <b>trois petits points</b> en haut à droite.</li><li>Choisis <b>« Ajouter à l'écran d'accueil »</b>.</li></ol>`;
+const box=$('instb');
+function draw(which){
+if(deferred){box.innerHTML='<button class="btn" id="instgo">Ajouter à mon écran d\'accueil</button>';$('instgo').onclick=async()=>{deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('inst').hidden=true};return}
+if(ios||android){box.innerHTML=ios?IOS:AND;return}
+box.innerHTML=`<div class="tabs"><button data-os="ios" class="${which!=='and'?'on':''}">iPhone</button><button data-os="and" class="${which==='and'?'on':''}">Android</button></div>${which==='and'?AND:IOS}`;
+for(const b of box.querySelectorAll('[data-os]'))b.onclick=()=>draw(b.dataset.os);
+}
+function show(){if(standalone||S.noinst)return;$('inst').hidden=false;draw()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone&&!S.noinst){$('inst').hidden=false;draw()}});
+$('instx').onclick=()=>{S.noinst=1;save();$('inst').hidden=true};
+show();
 }
 
 /* navigation */
