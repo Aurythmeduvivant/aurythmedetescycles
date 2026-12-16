@@ -152,6 +152,11 @@ canvas{width:100%!important;}
 .summary-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:12px 14px;}
 .summary-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--teal);line-height:1;}
 .summary-label{font-size:10px;color:var(--text-light);margin-top:3px;letter-spacing:0.3px;}
+/* Pensée du jour */
+.pensee{background:var(--night);border-radius:14px;padding:14px 16px 13px;margin-bottom:14px;text-align:center;}
+.pensee-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-light);margin-bottom:6px;}
+.pensee-texte{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;line-height:1.4;color:var(--pearl);}
+.pensee-saison{font-size:10px;color:rgba(232,223,200,0.55);margin-top:7px;letter-spacing:0.5px;}
 </style>
 </head>
 <body>
@@ -181,6 +186,11 @@ canvas{width:100%!important;}
           <div class="regles-info" id="regles-info"></div>
         </div>
         <button class="nav-btn" id="next-btn">&#8594;</button>
+      </div>
+      <div class="pensee" id="pensee">
+        <div class="pensee-label">✦ Ta pensée du jour</div>
+        <div class="pensee-texte" id="pensee-texte"></div>
+        <div class="pensee-saison" id="pensee-saison"></div>
       </div>
       <div class="intention-wrap">
         <div class="intention-label">Intention de la semaine</div>
@@ -289,6 +299,7 @@ canvas{width:100%!important;}
     <div class="modal-handle"></div>
     <div class="modal-date">Comment ça marche ?</div>
     <ul class="help-list">
+      <li><b>Ta pensée du jour</b> — une phrase pour te soutenir, en haut de l'Agenda, qui suit la saison intérieure de la Lune.</li>
       <li><b>Agenda</b> — touche un jour pour le noter : sommeil, énergie et humeur de 1 à 5, règles oui ou non, ta to-do et une note libre.</li>
       <li><b>Tes règles</b> — note-les chaque mois : l'agenda prévoit les suivantes pour que tu organises ton mois à l'avance.</li>
       <li><b>Bilans</b> — tes semaines en un coup d'œil.</li>
@@ -325,6 +336,107 @@ function luneOf(y,m,d){
   return {p,e:PHASES[p][0],n:PHASES[p][1],tip:PHASES[p][2],sign:SIGNS[sg][0],stip:SIGNS[sg][1]};
 }
 function luneLabel(l){return `${l.e} ${l.n} en ${l.sign}`;}
+// ---------- Pensée du jour : 4 saisons intérieures guidées par la Lune, 20 phrases chacune ----------
+const PENSEES={
+ hiver:{t:'Autour de la nouvelle lune · ton hiver intérieur',l:[
+  "Ralentir n'est pas reculer : c'est là que tu reprends ton souffle.",
+  "Tu n'as rien à prouver aujourd'hui. Être là suffit.",
+  "Le repos fait partie du chemin, ce n'est pas une pause sur le chemin.",
+  "Ce que tu as traversé t'a rendue plus solide que tu ne le crois.",
+  "Dans le silence, tu entends enfin ce qui compte pour toi.",
+  "Tu as le droit de dire non pour te dire oui.",
+  "Une respiration lente, et tu reviens chez toi.",
+  "Ton corps sait. Prends le temps de l'écouter.",
+  "Laisse partir ce qui t'épuise : ta place n'est pas là.",
+  "La graine travaille sous la terre bien avant de fleurir.",
+  "Tu n'es pas en retard. Tu es à ton rythme.",
+  "Prendre soin de toi n'est pas un luxe, c'est une fondation.",
+  "L'hiver n'est pas une fin, c'est une préparation.",
+  "Tu peux être douce avec toi et rester fidèle à l'essentiel.",
+  "Moins, mais mieux : c'est ta force tranquille.",
+  "Ce qui est fragile en toi mérite autant d'amour que ce qui est fort.",
+  "Tu ne te perds pas en ralentissant, tu te retrouves.",
+  "Accueille ta fatigue comme une messagère, pas comme une ennemie.",
+  "Ton calme intérieur est une ressource que personne ne peut te prendre.",
+  "Ce soir, pose ta journée comme on pose un sac trop lourd."]},
+ printemps:{t:'Lune croissante · ton printemps intérieur',l:[
+  "Il n'y a pas d'âge pour commencer ce qui t'appelle.",
+  "Un petit pas aujourd'hui vaut mieux qu'un grand projet demain.",
+  "Ton expérience est un terrain fertile : sèmes-y quelque chose de neuf.",
+  "Tu as le droit de changer d'avis, de cap, de rêve.",
+  "La confiance ne vient pas avant d'agir, elle naît en agissant.",
+  "Ce que tu veux pour toi compte autant que ce que tu donnes aux autres.",
+  "Ose la curiosité : elle garde le cœur jeune.",
+  "La seconde moitié de ta vie peut être ta plus belle saison.",
+  "Commence imparfaitement. Ajuste en chemin.",
+  "Ton envie est une boussole : suis-la un peu aujourd'hui.",
+  "Tu n'as pas besoin de tout savoir pour avancer d'un pas.",
+  "Chaque matin est une page blanche, à 40, 50 ou 60 ans.",
+  "Tu portes en toi des graines que tu n'as pas encore semées.",
+  "Ce qui te fait vibrer mérite une place dans ton agenda.",
+  "Fais-toi confiance : tu as déjà réussi tant de choses.",
+  "L'élan revient toujours à celle qui sait l'attendre.",
+  "Choisis une intention, puis fais une chose, une seule, pour elle.",
+  "Tu peux renaître autant de fois que tu le choisis.",
+  "Ta joie n'a pas besoin de permission.",
+  "Inspire l'élan, expire le doute."]},
+ ete:{t:'Autour de la pleine lune · ton été intérieur',l:[
+  "Ta voix compte. Ose la faire entendre aujourd'hui.",
+  "Tu n'as pas à te faire plus petite pour être aimée.",
+  "Ta maturité est un éclat, pas une ombre.",
+  "Rayonne sans t'excuser d'exister.",
+  "Ce que tu sais aujourd'hui, la jeune femme que tu étais en rêvait.",
+  "Ta présence apaise et inspire plus que tu ne l'imagines.",
+  "Célèbre une victoire aujourd'hui, même minuscule.",
+  "Tu es devenue la femme que tu attendais.",
+  "Prends ta place. Elle t'attend depuis longtemps.",
+  "Ta lumière n'enlève rien à celle des autres.",
+  "Dis oui à ce qui te met en joie, sans te justifier.",
+  "Ton corps t'a portée jusqu'ici : remercie-le.",
+  "Tu peux être forte et sensible à la fois.",
+  "Partage ce que tu sais : quelqu'un en a besoin.",
+  "Ta beauté a changé de saison, elle n'a pas disparu.",
+  "La confiance, c'est te choisir encore aujourd'hui.",
+  "Ose demander ce dont tu as besoin.",
+  "Tu mérites l'espace que tu occupes.",
+  "Laisse-toi voir telle que tu es : c'est là que tu touches les autres.",
+  "Ton énergie est précieuse : offre-la à ce qui la nourrit."]},
+ automne:{t:'Lune décroissante · ton automne intérieur',l:[
+  "Regarde le chemin parcouru avant de regarder celui qui reste.",
+  "Lâcher prise n'est pas abandonner, c'est faire de la place.",
+  "Remercie-toi pour une chose accomplie ce mois-ci.",
+  "Tu n'as pas à tout porter. Dépose ce qui n'est pas à toi.",
+  "Tes limites protègent ton énergie : honore-les.",
+  "Ce qui ne te nourrit plus peut partir avec gratitude.",
+  "Ta sagesse vient de tout ce que tu as traversé.",
+  "Choisis tes combats, et garde ton souffle pour l'essentiel.",
+  "La gratitude transforme ce que tu as en suffisance.",
+  "Tu peux décevoir les autres pour ne plus te décevoir toi-même.",
+  "Trier, c'est déjà choisir la vie que tu veux.",
+  "Chaque saison de ta vie a sa récolte : savoure celle-ci.",
+  "Ta sensibilité n'est pas un défaut, c'est une boussole.",
+  "Expire lentement : ce que tu relâches te rend plus légère.",
+  "Tu as le droit de ne pas tout réussir. Tu as le droit d'être humaine.",
+  "Ce que tu as appris en chemin vaut plus que la perfection.",
+  "Les feuilles tombent sans regret : elles préparent le renouveau.",
+  "Ralentis avant d'y être obligée.",
+  "Simplifie : ta paix vaut plus que ta to-do liste.",
+  "Ton histoire n'est pas finie. Elle s'approfondit."]}
+};
+// Phase lunaire (0 à 7) → saison intérieure
+const PENSEE_SAISON=['hiver','printemps','printemps','ete','ete','automne','automne','hiver'];
+function penseeDuJour(y,m,d){
+  const n=Math.round(Date.UTC(y,m,d)/86400000);
+  const lune=luneOf(y,m,d);
+  if(lune){const g=PENSEES[PENSEE_SAISON[lune.p]];return {txt:g.l[n%g.l.length],t:g.t,e:lune.e};}
+  const all=Object.values(PENSEES).flatMap(g=>g.l);
+  return {txt:all[n%all.length],t:'',e:''};
+}
+function renderPensee(){
+  const p=penseeDuJour(today.getFullYear(),today.getMonth(),today.getDate());
+  document.getElementById('pensee-texte').textContent=p.txt;
+  document.getElementById('pensee-saison').textContent=p.t?`${p.e} ${p.t}`:'';
+}
 // Conversion des anciennes notes en mots vers l'échelle 1 à 5
 const OLD_SLEEP=[1,3,4,5];            // Difficile, Moyen, Bon, Profond
 const OLD_ENERGY=[1,2,3,4,5];         // Très basse … Pleine
@@ -715,6 +827,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
 });
 
 updateSyncStatus();
+renderPensee();
 renderCal();
 </script>
 </body>
