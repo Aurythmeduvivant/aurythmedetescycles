@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remise à zéro · workbook mobile</title>
+<meta name="claude:search" content="Workbook de développement personnel à remplir sur téléphone, en 11 jours du solstice au 31 décembre, en quatre étapes : faire le point, recâbler, créer ta vie, la discipline douce, puis une lettre à soi-même. Chaque jour s'ouvre à sa date, avec une minute de respiration guidée, des questions à remplir, une roue de la vie interactive, des tableaux en cartes, 21 rêves, des intentions, des trackers et une page qui rassemble toutes les réponses. Une musique zen douce démarre à l'ouverture, avec un réglage du volume. Tons vert forêt, sauge et terracotta, typographie Cormorant Garamond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F0E8,#1f2e25);--card:light-dark(#fffdf8,#2a3d31);--ink:light-dark(#2b3f31,#eef0e8);--soft:light-dark(#5b6b5f,#b9c4b6);--forest:light-dark(#33503D,#9fc0a6);--sage:light-dark(#DCE3D3,#34493b);--sage2:light-dark(#E6E9DE,#2f4236);--terra:light-dark(#A3532F,#e09a74);--clay:light-dark(#E9D7CB,#4a3a31);--line:light-dark(#d6dccd,#3f5446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;color:var(--forest);margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.top,.next,.btn,.hero .prog,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top>.wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.back{border:0;background:var(--sage2);color:var(--forest);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;display:none}
+.brand{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;color:var(--forest);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved{font-size:13px;color:var(--soft);margin-left:auto;white-space:nowrap}
+.amb{border:0;background:var(--forest);color:#F3F0E8;border-radius:999px;min-height:44px;padding:0 14px;font-weight:700;font-size:14px;flex:none}
+.amb.on{background:var(--terra)}
+.ambp{border-top:1px solid var(--line);padding:12px 0 14px;font-size:14px;color:var(--soft)}
+.vol{display:flex;align-items:center;gap:10px;margin-top:10px}
+.vol input{flex:1;accent-color:var(--terra)}
+</style>
+<header class="top"><div class="wrap">
+<button class="back" id="back">‹ Mes jours</button>
+<span class="brand" id="brand">Au Rythme du Vivant</span>
+<span class="saved" id="saved"></span>
+<button class="amb" id="amb" aria-expanded="false" aria-controls="ambp">♪ Musique</button>
+</div>
+<div class="ambp" id="ambp" hidden><div class="wrap">
+<span>Musique zen pendant que tu écris. Glisse à gauche pour couper le son.</span>
+<label class="vol">Volume <input type="range" id="vol" min="0" max="100" value="45"></label>
+</div></div>
+</header>
+
+<style>
+.hero{background:var(--forest);color:#F3F0E8;padding:34px 0 30px}
+.hero h1{color:#F3F0E8;font-size:46px}
+.hero p{margin:10px 0 0;max-width:30em;opacity:.92}
+.sun{width:120px;height:120px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 50% 60%,#f6d9a8 0 28%,#e7b27a 29% 44%,rgba(231,178,122,.25) 45% 62%,transparent 63%);margin-bottom:14px;display:block}
+.prog{margin-top:20px;background:rgba(255,255,255,.18);border-radius:999px;height:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#e7b27a;border-radius:999px;transition:width .4s}
+.progt{font-size:14px;margin-top:8px;opacity:.9}
+.note{font-size:14px;color:var(--soft);margin:18px 0 0}
+.step{font-size:14px;font-weight:700;color:var(--terra);margin:24px 0 8px}
+.days{display:grid;gap:10px}
+#list{padding-bottom:20px}
+.day{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;min-height:64px}
+.day b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--forest);line-height:1.15}
+.day small{color:var(--soft);font-size:13px}
+.date{flex:none;width:56px;height:56px;border-radius:50%;background:var(--sage);display:grid;place-items:center;text-align:center;font-size:13px;font-weight:700;line-height:1.1;color:var(--forest)}
+.day.done .date{background:var(--forest);color:#F3F0E8}
+.day.lock{opacity:.55;cursor:default}
+.mine{display:block;width:100%;margin:6px 0 40px;border:0;background:var(--clay);color:var(--ink);border-radius:18px;padding:16px;text-align:left;min-height:64px}
+.mine b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--forest);display:block}
+</style>
+<main id="home">
+<section class="hero"><div class="wrap">
+<div class="sun" aria-hidden="true"></div>
+<h1>Remise à zéro</h1>
+<p>11 jours, du solstice au 31 décembre, pour faire le point, recâbler ton mindset et créer l'année que tu veux.</p>
+<div class="prog"><i id="bar"></i></div>
+<div class="progt" id="progt"></div>
+</div></section>
+<div class="wrap">
+<p class="note" id="hnote">Chaque jour s'ouvre à sa date. Tes réponses restent sur ce téléphone, rien n'est envoyé ailleurs.</p>
+<div id="list"></div>
+<button class="mine" data-go="mes-reponses"><b>Mes réponses</b><small>Tout ce que tu as écrit, réuni sur une page à copier ou garder.</small></button>
+</div>
+</main>
+
+<style>
+#view{display:none;padding-bottom:60px}
+.vh{padding:26px 0 4px}
+.kick{font-size:14px;font-weight:700;color:var(--terra)}
+.vh h2{font-size:40px;margin-top:6px}
+.intro{background:var(--sage2);border-radius:20px;padding:16px 18px;margin-top:16px}
+.intro h3{font-size:26px;margin-bottom:4px}
+.lead{color:var(--soft);margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{margin:6px 0 0}
+.breath{background:var(--sage2);border:0;text-align:center}
+.orb{width:150px;height:150px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,var(--clay) 0 40%,var(--sage) 41% 100%);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--forest);transform:scale(.7);transition:transform 4s ease-in-out}
+.btn{border:0;background:var(--terra);color:#fff;border-radius:999px;min-height:48px;padding:0 24px;font-weight:700}
+.btn.ghost{background:var(--sage);color:var(--forest)}
+label.q,.ql{display:block;font-weight:700;margin:18px 0 6px}
+.card>label.q:first-child,.card>h3+label.q{margin-top:8px}
+textarea,input[type=text]{width:100%;font:16px/1.5 "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea{min-height:88px}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
+.act{display:flex;gap:12px;align-items:flex-start;background:var(--clay);border:0;cursor:pointer}
+.act input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--forest)}
+.act b{display:block}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.row{border-top:1px solid var(--line);padding-top:6px;margin-top:14px}
+.row:first-of-type{border-top:0;margin-top:0}
+.row h4{font-size:21px;margin:8px 0 0}
+.row label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 4px}
+.row textarea{min-height:64px}
+ul.keys{margin:6px 0 0;padding-left:20px}ul.keys li{margin:6px 0}
+.seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.season{border-radius:16px;padding:12px;background:var(--sage2)}
+.season b{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--forest);display:block}
+.season small{display:block;color:var(--soft)}
+.word input{font-family:"Cormorant Garamond",serif;font-size:30px;text-align:center;color:var(--terra)}
+.release{transition:opacity 1.8s,filter 1.8s,transform 1.8s}
+.release.gone{opacity:0;filter:blur(6px);transform:translateY(-14px)}
+.dreams{display:grid;gap:8px;margin-top:8px}
+.dream{display:flex;gap:8px;align-items:center}
+.dream span{flex:none;width:26px;text-align:right;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--terra)}
+.dream button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--soft);font-size:20px}
+.dream button.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.quote{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--forest);font-style:italic;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.grid button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:10px;font-size:13px;padding:0}
+.grid button.on{background:var(--forest);border-color:var(--forest);color:#F3F0E8}
+select{font:16px "Nunito Sans",sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.wheel{display:block;width:100%;max-width:330px;margin:6px auto 0}
+.wheel text{font:700 13px "Nunito Sans",sans-serif;fill:var(--forest)}
+.dom{border-top:1px solid var(--line);padding:14px 0}
+.dom:first-child{border-top:0}
+.dh{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:8px}
+.dh span:last-child{color:var(--terra)}
+.chips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.chips button{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0;font-weight:700;font-size:15px}
+.chips button.on{background:var(--c);border-color:var(--c);color:#fff}
+.chips button.in{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
+.sum{text-align:center;font-size:15px;color:var(--soft);margin-top:6px}
+.ans h3{margin-top:22px}.ans dt{font-weight:700;margin-top:12px}.ans dd{margin:2px 0 0;white-space:pre-wrap}
+</style>
+<main id="view"><div class="wrap" id="vin"></div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const KEY='rdz-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.f=S.f||{};S.w=S.w||{};S.t=S.t||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Enregistré ✓'}catch(e){$('saved').textContent='Non enregistré'}clearTimeout(save.t);save.t=setTimeout(()=>$('saved').textContent='',1600)};
+
+const DOMS=[['Amour et couple','#A3532F'],['Travail et activité','#33503D'],['Énergie et santé','#c98a3d'],['Finances','#6f8f6a'],['Famille et amitiés','#b8664a'],['Développement personnel','#4f6f5a'],['Loisirs et plaisirs','#d19a6a'],['Cadre de vie et maison','#7f9a78']];
+const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+/* contenu des jours */
+const STEPS={
+1:['Étape 1 · Faire le point',"Avant de changer quoi que ce soit, on regarde honnêtement où on en est. Pas pour se juger : pour savoir d'où on part."],
+4:['Étape 2 · Recâbler',"Ton cerveau n'est pas figé : il se modifie selon ce que tu répètes. Les neurosciences appellent ça la neuroplasticité. Chaque pensée répétée renforce un chemin, comme un sentier qu'on emprunte souvent. Changer de mindset, c'est tracer de nouveaux sentiers."],
+7:['Étape 3 · Créer ta vie',"Tu as fait le point et changé ton regard. Place à l'année que tu choisis : ta vision, tes rêves, tes objectifs."],
+10:['Étape 4 · La discipline douce',"Tes objectifs sont posés. La discipline douce, ce sont les petites habitudes qui t'en rapprochent chaque jour, en respectant ton énergie au lieu de lutter contre elle."],
+11:['Clôture',"Le dernier jour de l'année, on referme le chemin parcouru avant d'ouvrir le suivant."]};
+const D=[null,
+{d:'2026-12-21',dl:['21','déc.'],k:'Faire le point · 21 décembre',t:'Mon état des lieux',
+ b:"Trois respirations lentes, en expirant plus longtemps que tu n'inspires. Suis le cercle.",
+ blocks:[['card',[['q','d1q1',"Dans quel état j'arrive à la fin de cette année ?","Un mot pour mon corps, un pour ma tête, un pour mon cœur."],['q','d1q2',"Qu'est-ce qui me prend le plus d'énergie en ce moment ?"],['q','d1q3',"Qu'est-ce qui m'en donne ?"],['q','d1q4',"Mon année en une phrase honnête"]]],
+  ['card',[['h','Mon intention pour ces 11 jours'],['p',"Une phrase courte, au présent. Par exemple : « Je m'autorise à repartir sur de nouvelles bases. »"],['i','d1int','Mon intention']]]],
+ a:['d1act',"Écris ton intention sur un post-it et colle-le là où tu le verras demain matin."]},
+{d:'2026-12-22',dl:['22','déc.'],k:'Faire le point · 22 décembre',t:'Ma roue de la vie',
+ lead:"Touche une note de 1 à 10 pour chaque domaine : ta roue se dessine sous tes yeux et te montre où tu te sens nourrie et où ça coince.",
+ b:"Ferme les yeux et demande-toi simplement : « comment je vais, vraiment ? » Accueille la première réponse.",
+ blocks:[['wheel'],['card',[['q','d2q1',"En amour : qu'est-ce qui me nourrit ? Qu'est-ce que je tolère alors que je ne devrais pas ?"],['q','d2q2',"Au travail : est-ce que ce que je fais a du sens pour moi ? Qu'est-ce qui m'épuise ?"],['q','d2q3',"Mon énergie : à quel moment suis-je la plus vivante ? Qu'est-ce qui me vide ?"],['q','d2q4',"Quel domaine, s'il remontait de 2 points, changerait tout le reste ?"]]]],
+ a:['d2act',"Choisis un geste minuscule pour ce domaine, à faire demain."]},
+{d:'2026-12-23',dl:['23','déc.'],k:'Faire le point · 23 décembre',t:'Mon bilan 2026 : fiertés et leçons',
+ lead:"Une année se lit en deux colonnes : ce que tu as accompli, et ce que tu as appris.",
+ b:"Retrouve un moment de 2026 où tu t'es sentie fière de toi, et laisse la sensation revenir pendant que tu respires.",
+ blocks:[['card',[['h','Mes fiertés'],['q','d3f1',"Mes 5 plus belles réussites de l'année, même petites"],['q','d3f2',"Une qualité que j'ai montrée et que je ne me reconnais pas assez"],['q','d3f3',"Les 3 moments que je veux garder en mémoire"]]],
+  ['card',[['h','Mes leçons'],['q','d3l1',"Ce qui ne s'est pas passé comme prévu"],['q','d3l2',"Ce que ça m'a appris sur moi"],['q','d3l3',"Ce que je ferais autrement aujourd'hui"]]],
+  ['card',[['i','d3mot',"En un mot, 2026 a été pour moi l'année de…"]]]],
+ a:['d3act',"Partage une de tes fiertés avec quelqu'un qui compte pour toi."]},
+{d:'2026-12-24',dl:['24','déc.'],k:'Recâbler · 24 décembre',t:'Entraîner mon regard',
+ lead:"Notre cerveau repère plus facilement le négatif que le positif : c'est le biais de négativité, un vieux réflexe de survie. La gratitude est un entraînement pour rééquilibrer. Une page légère, pour le soir du réveillon.",
+ b:"Une main sur le cœur, respire lentement et pense à une personne que tu aimes.",
+ blocks:[['card',[['q','d4q1',"3 personnes qui ont compté cette année, et ce qu'elles m'ont apporté"],['q','d4q2',"3 petits bonheurs du quotidien que je ne veux pas oublier"],['q','d4q3',"Une difficulté de 2026 qui m'a finalement apporté quelque chose"]]]],
+ a:['d4act',"Pendant les fêtes, chaque soir, note mentalement 3 choses qui se sont bien passées. C'est ton premier nouveau sentier."]},
+{d:'2026-12-25',dl:['25','déc.'],k:'Recâbler · 25 décembre',t:'Mes croyances',
+ lead:"Une croyance limitante, c'est une phrase qu'on se répète depuis si longtemps qu'on la prend pour la vérité. « Je ne suis pas assez… », « Ce n'est pas pour moi », « Je dois tout gérer seule ».",
+ b:"Inspire en haussant les épaules, expire par la bouche en les laissant tomber d'un coup. Trois fois.",
+ blocks:[['table','d5t',['En amour','Au travail','Sur mon énergie ou mon corps'],['La phrase que je me répète',"D'où elle vient ?",'Est-ce vraiment vrai ?','Ma nouvelle phrase, plus juste'],'Je transforme mes croyances',"Exemple : « Je n'ai jamais le temps pour moi » devient « Je choisis de me réserver 15 minutes par jour »."],
+  ['release']],
+ a:['d5act',"Relis ta nouvelle phrase préférée chaque matin jusqu'au 31 décembre."]},
+{d:'2026-12-26',dl:['26','déc.'],k:'Recâbler · 26 décembre',t:'Mes automatismes',
+ lead:"Une grande partie de nos gestes quotidiens se fait en pilote automatique. C'est utile, mais c'est aussi là que se cachent les réactions qui nous desservent : le téléphone au réveil, le oui qui veut dire non, le grignotage quand on est stressée.",
+ b:"Respire avec le cercle, puis ferme les yeux. Imagine une situation qui te fait réagir en automatique, et rejoue-la : tu respires, tu marques une pause, tu choisis une autre réponse.",
+ blocks:[['table','d6t',['Automatisme 1','Automatisme 2','Automatisme 3'],['Le déclencheur','Ma réaction automatique',"Ce qu'elle me coûte",'La réponse que je choisis'],'Je repère mes automatismes'],
+  ['card',[['q','d6q1',"Quel automatisme me vole le plus d'énergie ?"],['q','d6q2',"Quel signal dans mon corps m'indique que je pars en pilote automatique ?"]]]],
+ a:['d6act',"Demain, repère une fois ce déclencheur et prends une respiration avant de réagir. Une seule fois suffit pour commencer."]},
+{d:'2026-12-27',dl:['27','déc.'],k:'Créer ta vie · 27 décembre',t:'Ma vision 2027 et mon mot',
+ b:"Respire avec le cercle, puis ferme les yeux et imagine-toi un soir de décembre 2027. Tout s'est bien passé. Où es-tu ? Avec qui ? Comment te sens-tu ?",
+ blocks:[['card',[['h','Fin 2027, ma vie ressemble à…'],['p','Écris au présent, comme si c\'était déjà vrai.'],['q','d9v1','Amour'],['q','d9v2','Travail'],['q','d9v3','Énergie et santé'],['q','d9v4','Le reste de ma vie']]],
+  ['card',[['i','d9val','Mes 3 valeurs pour guider mes choix en 2027','Par exemple : liberté, sécurité, douceur, audace, famille, créativité, authenticité, sérénité.']]],
+  ['word']],
+ a:['d9act',"Mets ton mot en fond d'écran de ton téléphone."]},
+{d:'2026-12-28',dl:['28','déc.'],k:'Créer ta vie · 28 décembre',t:'Mes 21 rêves',
+ lead:"21, comme le jour du solstice où ce voyage a commencé. Aujourd'hui, tu rêves en grand, sans limite de temps, d'argent ou de raison. Voyages, expériences, créations, apprentissages, relations, petites folies : tout est permis.",
+ b:"Inspire en ouvrant grand les bras, expire en les ramenant sur ton cœur.",
+ blocks:[['dreams']],
+ a:['d10act',"Ce soir, partage un de tes rêves à voix haute avec quelqu'un. Le dire, c'est déjà commencer."]},
+{d:'2026-12-29',dl:['29','déc.'],k:'Créer ta vie · 29 décembre',t:'Mes 3 objectifs et mon premier pas',
+ lead:"On transforme la vision et les rêves en objectifs concrets. Trois maximum : mieux vaut trois que tu tiens que dix que tu abandonnes en février.",
+ b:"Respire en carré : inspire 4 temps, bloque 4 temps, expire 4 temps, bloque 4 temps. Elle apaise et clarifie l'esprit avant de décider.",
+ blocks:[['table','d11t',['Objectif 1','Objectif 2','Objectif 3'],['Mon objectif précis et daté','Pourquoi il compte pour moi',"Le rêve ou le domaine qu'il nourrit","Comment je saurai que c'est atteint",'Mon premier pas concret, la première semaine de janvier','Ce qui pourrait me freiner, et ma parade'],'Mes 3 objectifs pour 2027',"Exemple : « prendre soin de moi » devient « marcher 30 minutes, 3 fois par semaine, dès le 5 janvier »."]],
+ a:['dobjact',"Note la date de ton premier pas dans ton agenda."]},
+{d:'2026-12-30',dl:['30','déc.'],k:'La discipline douce · 30 décembre',t:'Mes habitudes au service de mes objectifs',
+ lead:"Ce n'est pas la motivation du 1er janvier qui fait avancer, ce sont les petites habitudes répétées. Une étude de l'University College London a observé qu'il faut en moyenne 66 jours pour qu'une habitude devienne automatique, avec de grands écarts d'une personne à l'autre. Pour chacun de tes objectifs, choisis l'habitude qui t'en rapproche, et adapte-la à l'énergie de ton cycle.",
+ b:"Assise, relâche ton visage, tes épaules, ton ventre, au rythme de tes expirations.",
+ blocks:[['card',[['h','Mes 4 clés'],['ul',["<b>Commencer minuscule</b> : 2 minutes de lecture plutôt qu'un chapitre.","<b>Accrocher à une habitude existante</b> : « Après mon café du matin, je… »","<b>Rendre visible</b> : le livre sur l'oreiller, la gourde sur le bureau.","<b>Ne jamais rater deux fois</b> : un jour manqué arrive, deux jours de suite créent une nouvelle habitude."]]]],
+  ['seasons'],['habobj']],
+ a:['d7act',"Prépare ce soir ce qu'il faut pour réussir ta première habitude dès le 1er janvier."]},
+{d:'2026-12-31',dl:['31','déc.'],k:'Clôture · 31 décembre',t:'Ma lettre à moi-même',
+ lead:"Tu as fait le point, changé ton regard, choisi ta direction et les habitudes qui t'y mènent. Il reste à dire au revoir à 2026, et bonjour à la femme que tu deviens.",
+ b:"Inspire en imaginant une lumière douce qui entre en toi, expire en la laissant se répandre. Depuis le solstice, chaque jour gagne un peu de lumière.",
+ blocks:[['back'],
+  ['card',[['h','Ma lettre à moi-même'],['p','Écris à la femme que tu seras le 31 décembre 2027 : ce que tu lui souhaites, ce dont tu es fière aujourd\'hui, ce que tu promets de faire pour elle. Tu la retrouveras dans « Mes réponses ».'],['q','d11let','Chère moi de fin 2027,','',1]]],
+  ['card',[['h','Merci d\'avoir fait ce chemin'],['p','Ton année commence demain. Ton bonus trackers s\'ouvre le 1er janvier pour t\'accompagner mois après mois. Et je te retrouve sur Instagram, @poerava.sophro.']]]],
+ a:['d11act',"Je referme 2026 avec douceur. Je suis prête."]},
+{d:'2027-01-01',dl:['+',''],k:'Bonus offert',t:'Mes trackers 2027',
+ lead:"Suis tes habitudes et tes objectifs mois après mois, sans pression. Touche une case pour la cocher.",
+ blocks:[['tracker']]}];
+const N=D.length-1;
+
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const isOpen=i=>today()>=pd(D[i].d);
+const done=i=>{const d=D[i];if(d.a)return !!S.f[d.a[0]];return Object.keys(S.t).length>0};
+
+function list(){
+let h='';
+for(let i=1;i<=N;i++){const d=D[i],o=isOpen(i);
+if(STEPS[i])h+=(i>1?'</div>':'')+`<div class="step">${STEPS[i][0]}</div><div class="days">`;
+if(i===N)h+=`</div><div class="step">Bonus offert</div><div class="days">`;
+h+=`<button class="day${o?(done(i)?' done':''):' lock'}" ${o?`data-go="jour-${i}"`:'disabled'}><span class="date">${d.dl[0]}${d.dl[1]?'<br>'+d.dl[1]:''}</span><span><b>${d.t}</b><small>${o?(done(i)?'Complété':'Ouvert'):'S\'ouvre le '+pd(d.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</small></span></button>`}
+$('list').innerHTML=h+'</div>';
+const n=[...Array(N-1)].map((_,i)=>i+1).filter(done).length;
+$('bar').style.width=(n/(N-1)*100)+'%';
+$('progt').textContent=n+' rendez-vous sur '+(N-1)+' complété'+(n>1?'s':'');
+
+}
+
+/* rendu d'un jour */
+const fld=(k,label,hint,big)=>`<label class="q" for="${k}">${label}</label>${hint?`<p class="hint">${hint}</p>`:''}<textarea id="${k}" data-k${big?' style="min-height:220px"':''}></textarea>`;
+function part(p){
+const [t,a,b,c,e]=p;
+if(t==='q')return fld(a,b,c,e);
+if(t==='i')return `<label class="q" for="${a}">${b}</label>${c?`<p class="hint">${c}</p>`:''}<input type="text" id="${a}" data-k>`;
+if(t==='h')return `<h3>${a}</h3>`;
+if(t==='p')return `<p class="hint">${a}</p>`;
+if(t==='ul')return `<ul class="keys">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+return '';
+}
+function block(bl,i){
+const t=bl[0];
+if(t==='card')return `<div class="card">${bl[1].map(part).join('')}</div>`;
+if(t==='table'){const[,k,rows,cols,title,ex]=bl;return `<div class="card"><h3>${title}</h3>${ex?`<p class="hint">${ex}</p>`:''}${rows.map((r,ri)=>`<div class="row"><h4>${r}</h4>${cols.map((c,ci)=>`<label for="${k}_${ri}_${ci}">${c}</label><textarea id="${k}_${ri}_${ci}" data-k></textarea>`).join('')}</div>`).join('')}</div>`}
+if(t==='wheel')return `<div class="card"><svg class="wheel" id="wheel" viewBox="-170 -170 340 340" role="img" aria-label="Ma roue de la vie"></svg><p class="sum" id="sum"></p></div><div class="card" id="doms"></div>`;
+if(t==='release')return `<div class="card"><h3>Je laisse partir</h3><p class="hint">Écris ici les croyances que tu ne veux pas emporter en 2027. Puis touche le bouton : elles s'envolent, et ne sont gardées nulle part.</p><textarea class="release" id="rel" aria-label="Ce que je laisse partir"></textarea><div class="next"><button class="btn ghost" id="relb">Je laisse partir</button></div></div>`;
+if(t==='seasons')return `<div class="card"><h3>Mes 4 saisons intérieures</h3><div class="seasons">${[['Hiver','Règles','Repli, besoin de repos','Version douce : le minimum, avec bienveillance'],['Printemps','Phase folliculaire',"Énergie qui remonte, envie de nouveau","Version élan : je lance, j'essaie"],['Été','Phase ovulatoire','Rayonnement, sociabilité',"Version pleine : je partage, je m'expose"],['Automne','Phase lutéale','Tri, besoin de finir et de ranger','Version ciblée : je termine, je simplifie']].map(s=>`<div class="season"><b>${s[0]}</b><small>${s[1]}</small><p>${s[2]}</p><small>${s[3]}</small></div>`).join('')}</div><p class="hint" style="margin-top:12px">Chaque femme vit ses phases à sa façon. Si tu n'as plus de cycle ou un cycle irrégulier, tu peux suivre les phases de la lune.</p></div>`;
+if(t==='word')return `<div class="card word"><h3>Mon mot pour 2027</h3><p class="hint">Un seul mot qui résume l'énergie que je veux vivre.</p><input type="text" id="d9mot" data-k aria-label="Mon mot pour 2027"></div>`;
+if(t==='dreams')return `<div class="card"><h3>Mes 21 rêves</h3><p class="hint">Touche l'étoile des 3 rêves qui te font le plus vibrer.</p><div class="dreams">${[...Array(21)].map((_,j)=>`<div class="dream"><span>${j+1}</span><input type="text" id="d10r${j}" data-k aria-label="Rêve ${j+1}"><button data-star="${j}" aria-label="Rêve préféré">★</button></div>`).join('')}</div><p class="hint" id="starn" style="margin-top:10px"></p></div><div class="card">${fld('d10q1',"Parmi mes 3 rêves préférés, celui dont je vais me rapprocher en 2027")}</div>`;
+if(t==='habobj')return `<div class="card"><h3>Une habitude pour chaque objectif</h3><p class="hint">Tes objectifs du 29 décembre sont repris ici automatiquement.</p>${[0,1,2].map(j=>{const o=(S.f['d11t_'+j+'_0']||'').trim();return `<div class="row"><h4>${o?esc(o):'Objectif '+(j+1)}</h4>${['Mon habitude','Après… (habitude existante)','Ma version minuscule','Ma version hiver, pour les jours de règles'].map((c,ci)=>`<label for="d7t_${j}_${ci}">${c}</label><textarea id="d7t_${j}_${ci}" data-k></textarea>`).join('')}</div>`}).join('')}</div>`;
+if(t==='back')return `<div class="card"><h3>Le chemin parcouru</h3><p class="hint">Relis ton intention du 21 décembre :</p><p class="quote" id="backq"></p>${fld('d11fin',"Qu'est-ce qui a changé en moi pendant ces 11 jours ?")}</div>`;
+if(t==='tracker')return `<div class="card"><h3>Tracker d'habitudes</h3><label class="q" for="mon">Mois</label><select id="mon">${MONTHS.map((m,j)=>`<option value="${j}">${m} 2027</option>`).join('')}</select><div id="trk"></div></div><div class="card" id="intm"></div><div class="card"><h3>Mon rendez-vous mensuel</h3><p class="hint">Le dernier jour de chaque mois, reprends ta roue de la vie et note à nouveau tes domaines.</p><div class="next"><button class="btn ghost" data-go="jour-2">Ouvrir ma roue de la vie</button></div></div>`;
+return '';
+}
+function render(i){
+const d=D[i];
+let h=`<div class="vh"><div class="kick">${d.k}</div><h2>${d.t}</h2></div>`;
+if(STEPS[i])h+=`<div class="intro"><h3>${STEPS[i][0]}</h3><p>${STEPS[i][1]}</p></div>`;
+if(d.lead)h+=`<p class="lead">${d.lead}</p>`;
+if(d.b)h+=`<div class="card breath"><h3>Une minute pour te poser</h3><p class="hint">${d.b}</p><div class="orb" id="orb">Prête ?</div><button class="btn" id="go">Commencer</button></div>`;
+h+=d.blocks.map(block).join('');
+if(d.a)h+=`<label class="card act"><input type="checkbox" id="${d.a[0]}" data-k><span><b>Petite action</b>${d.a[1]}</span></label>`;
+h+=`<div class="next">${i>1?`<button class="btn ghost" data-go="jour-${i-1}">‹ Précédent</button>`:''}${i<N&&isOpen(i+1)?`<button class="btn" data-go="jour-${i+1}">Jour suivant ›</button>`:`<button class="btn" data-go="">Retour à mes jours</button>`}</div>`;
+$('vin').innerHTML=h;
+bind();
+if($('wheel')){doms();wheel()}
+if($('starn'))stars();
+if($('backq'))$('backq').textContent=S.f.d1int?'« '+S.f.d1int+' »':"Tu n'avais pas écrit d'intention le 21 décembre : écris-en une maintenant, pour l'année.";
+if($('trk'))tracker();
+}
+function bind(){
+for(const el of $('vin').querySelectorAll('[data-k]')){const k=el.id;
+if(el.type==='checkbox'){el.checked=!!S.f[k];el.onchange=()=>{S.f[k]=el.checked;save()}}
+else{el.value=S.f[k]||'';el.oninput=()=>{S.f[k]=el.value;clearTimeout(el.t);el.t=setTimeout(save,400)}}}
+const go=$('go');if(go)go.onclick=breathe;
+const rb=$('relb');if(rb)rb.onclick=()=>{const r=$('rel');if(!r.value.trim())return;r.classList.add('gone');rb.textContent='C\'est parti…';setTimeout(()=>{r.value='';r.classList.remove('gone');rb.textContent='Je laisse partir'},2000)};
+}
+let running=false;
+function breathe(){
+if(running)return;running=true;const orb=$('orb'),go=$('go');let c=0;go.textContent='Respire…';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cycle=()=>{if(!document.body.contains(orb)){running=false;return}
+if(c===3){orb.textContent='Bravo';orb.style.transform='scale(.8)';go.textContent='Recommencer';running=false;return}
+c++;orb.textContent='Inspire';orb.style.transitionDuration='4s';if(!reduce)orb.style.transform='scale(1)';
+setTimeout(()=>{orb.textContent='Expire';orb.style.transitionDuration='6s';if(!reduce)orb.style.transform='scale(.7)';setTimeout(cycle,6000)},4000)};cycle();
+}
+
+/* roue de la vie */
+function wheel(){
+const R=150,r0=18,n=8;let g='';
+for(let i=1;i<=10;i++)g+=`<circle r="${r0+(R-r0)*i/10}" fill="none" stroke="var(--line)" stroke-width="${i%5?0.6:1.2}"/>`;
+DOMS.forEach((d,i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,v=S.w[i]||0,rr=r0+(R-r0)*v/10;
+const p=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r].map(x=>x.toFixed(1)).join(' ');
+if(v)g+=`<path d="M${p(a0,r0)} L${p(a0,rr)} A${rr} ${rr} 0 0 1 ${p(a1,rr)} L${p(a1,r0)} A${r0} ${r0} 0 0 0 ${p(a0,r0)}Z" fill="${d[1]}" opacity=".88"/>`;
+g+=`<line x1="${(Math.cos(a0)*r0).toFixed(1)}" y1="${(Math.sin(a0)*r0).toFixed(1)}" x2="${(Math.cos(a0)*R).toFixed(1)}" y2="${(Math.sin(a0)*R).toFixed(1)}" stroke="var(--line)"/>`;
+const am=(a0+a1)/2;g+=`<text x="${(Math.cos(am)*(R+12)).toFixed(1)}" y="${(Math.sin(am)*(R+12)+4).toFixed(1)}" text-anchor="middle">${i+1}</text>`});
+g+=`<circle r="${r0}" fill="var(--card)" stroke="var(--line)"/>`;
+$('wheel').innerHTML=g;
+const vals=Object.values(S.w);
+$('sum').textContent=vals.length?`Moyenne : ${(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)} / 10 · ${vals.length} domaine${vals.length>1?'s':''} sur 8`:'Touche une note pour commencer à colorier ta roue.';
+}
+function doms(){
+$('doms').innerHTML=DOMS.map((d,i)=>{const v=S.w[i]||0;
+return `<div class="dom" style="--c:${d[1]}"><div class="dh"><span>${i+1}. ${d[0]}</span><span>${v?v+' / 10':''}</span></div><div class="chips" role="group" aria-label="${d[0]}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-d="${i}" data-n="${n}" class="${n===v?'on':n<v?'in':''}" aria-pressed="${n===v}">${n}</button>`).join('')}</div></div>`}).join('');
+}
+/* 21 rêves */
+function stars(){S.st=S.st||[];
+for(const b of $('vin').querySelectorAll('[data-star]'))b.classList.toggle('on',S.st.includes(+b.dataset.star));
+$('starn').textContent=S.st.length?`${S.st.length} rêve${S.st.length>1?'s':''} préféré${S.st.length>1?'s':''} sur 3`:'';}
+/* trackers */
+function tracker(){
+const m=+($('mon').value),days=new Date(2027,m+1,0).getDate();
+const hab=[0,1,2].map(j=>(S.f['d7t_'+j+'_0']||'').trim()||'Habitude '+(j+1));
+$('trk').innerHTML=hab.map((h,j)=>`<label class="q">${esc(h)}</label><div class="grid">${[...Array(days)].map((_,d)=>{const k=`${m}_${j}_${d}`;return `<button data-tk="${k}" class="${S.t[k]?'on':''}" aria-pressed="${!!S.t[k]}">${d+1}</button>`}).join('')}</div>`).join('');
+$('intm').innerHTML=`<h3>Mes objectifs en ${MONTHS[m].toLowerCase()}</h3>`+[0,1,2].map(j=>{const n=(S.f['d11t_'+j+'_0']||'').trim();return `<label class="q" for="m${m}i${j}">${n?esc(n):'Objectif '+(j+1)} : où j'en suis</label><input type="text" id="m${m}i${j}" data-k>`}).join('')+`<label class="q" for="m${m}fi">Ma fierté du mois</label><input type="text" id="m${m}fi" data-k>`;
+bind();
+}
+
+/* mes réponses */
+function answers(){
+const out=$('vin');out.innerHTML=`<div class="vh"><div class="kick">Remise à zéro</div><h2>Mes réponses</h2></div><p class="lead">Tout ce que tu as écrit, réuni ici. Copie-le dans tes notes ou enregistre la page en PDF pour le garder.</p><div class="next noprint"><button class="btn" id="cp">Copier mes réponses</button><button class="btn ghost" id="pr">Enregistrer en PDF</button></div><div class="ans" id="ans"></div>`;
+const box=$('ans');let txt='REMISE À ZÉRO · Mes réponses\n';
+const tmp=document.createElement('div');
+for(let i=1;i<N;i++){const d=D[i];tmp.innerHTML=d.blocks.map(block).join('');
+const items=[];
+for(const el of tmp.querySelectorAll('[data-k]')){const v=S.f[el.id];if(!v||el.type==='checkbox')continue;
+const lab=tmp.querySelector(`label[for="${el.id}"]`)||{textContent:el.getAttribute('aria-label')||''};
+const row=el.closest('.row');items.push([(row?row.querySelector('h4').textContent+' · ':'')+lab.textContent,v])}
+if(i===2&&Object.keys(S.w).length)items.unshift(['Ma roue de la vie',DOMS.map((x,j)=>S.w[j]?x[0]+' : '+S.w[j]+'/10':'').filter(Boolean).join('\n')]);
+if(!items.length)continue;
+const h=document.createElement('h3');h.textContent=d.dl[0]+' '+d.dl[1]+' · '+d.t;box.appendChild(h);txt+='\n'+h.textContent+'\n';
+const dl=document.createElement('dl');for(const[a,b]of items){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;dl.append(dt,dd);txt+='• '+a+'\n'+b+'\n'}box.appendChild(dl)}
+if(!box.children.length)box.innerHTML='<p class="hint">Tu n\'as encore rien écrit. Tes réponses apparaîtront ici au fil des jours.</p>';
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copié ✓'}catch(e){$('cp').textContent='Copie impossible ici'}};
+$('pr').onclick=()=>{try{window.print()}catch(e){}};
+}
+
+/* navigation */
+function show(h){
+const home=!h;
+$('home').style.display=home?'block':'none';$('view').style.display=home?'none':'block';
+$('back').style.display=home?'none':'inline-block';$('brand').style.display=home?'inline':'none';
+if(home)list();else if(h==='mes-reponses')answers();else{const i=+h.replace('jour-','');if(i>=1&&i<=N&&isOpen(i))render(i);else{location.hash='';return}}
+window.scrollTo(0,0);
+}
+const route=()=>show(location.hash.slice(1));
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-go]');if(g){const t=g.dataset.go;if(location.hash.slice(1)===t)route();else location.hash=t;return}
+const w=e.target.closest('button[data-d]');if(w){const i=+w.dataset.d,n=+w.dataset.n;if(S.w[i]===n)delete S.w[i];else S.w[i]=n;save();doms();wheel();return}
+const s=e.target.closest('[data-star]');if(s){const j=+s.dataset.star;S.st=S.st||[];if(S.st.includes(j))S.st=S.st.filter(x=>x!==j);else if(S.st.length<3)S.st.push(j);save();stars();return}
+const tk=e.target.closest('[data-tk]');if(tk){const k=tk.dataset.tk;if(S.t[k])delete S.t[k];else S.t[k]=1;tk.classList.toggle('on');tk.setAttribute('aria-pressed',!!S.t[k]);save();return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='mon')tracker()});
+$('back').onclick=()=>{location.hash='';route()};
+addEventListener('hashchange',route);
+
+
+/* musique zen générée en direct dans le navigateur (aucun fichier audio) */
+let AC=null,master=null,verb=null,started=false;
+const vol=()=>(+$('vol').value/100)*0.8;
+function impulse(sec){const r=AC.sampleRate,len=r*sec,b=AC.createBuffer(2,len,r);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}return b}
+const NOTES=[293.66,329.63,369.99,440,493.88,587.33,659.25,739.99,880];
+function bell(f,gain,dur){const t=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+0.04);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+[[1,1],[2.76,0.18]].forEach(([m,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.value=f*m;og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+dur+0.1)});
+g.connect(verb);const dry=AC.createGain();dry.gain.value=0.35;g.connect(dry).connect(master)}
+function bowl(){const t=AC.currentTime,g=AC.createGain(),f=146.83;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.12,t+0.4);g.gain.exponentialRampToValueAtTime(0.0001,t+11);
+[f,f+0.6,f*2.71].forEach((x,i)=>{const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=x;og.gain.value=i<2?0.5:0.12;o.connect(og).connect(g);o.start(t);o.stop(t+11.2)});g.connect(verb);g.connect(master)}
+function pad(){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;const g=AC.createGain();g.gain.value=0.055;lp.connect(g);g.connect(master);g.connect(verb);
+[73.42,110,146.83,220.5].forEach((f,i)=>{const o=AC.createOscillator();o.type=i%2?'triangle':'sine';o.frequency.value=f;o.detune.value=(Math.random()-.5)*8;o.connect(lp);o.start()});
+const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=0.04;lg.gain.value=0.025;l.connect(lg).connect(g.gain);l.start()}
+function melody(){let last=4;const step=()=>{let i=Math.max(0,Math.min(NOTES.length-1,last+[-2,-1,-1,1,1,2,0][Math.floor(Math.random()*7)]));last=i;
+bell(NOTES[i],0.07,4.5);if(Math.random()<.25)setTimeout(()=>bell(NOTES[Math.max(0,i-2)],0.045,4),700);
+setTimeout(step,2600+Math.random()*3400)};setTimeout(step,1200);
+const bw=()=>{bowl();setTimeout(bw,22000+Math.random()*14000)};setTimeout(bw,400)}
+function start(){
+if(started){if(AC&&AC.state==='suspended')AC.resume();return}
+try{const C=window.AudioContext||window.webkitAudioContext;try{AC=new C({latencyHint:'playback'})}catch(e){AC=new C()}}catch(e){return}
+started=true;master=AC.createGain();master.gain.value=0;const lim=AC.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=0.005;lim.release.value=0.3;master.connect(lim).connect(AC.destination);
+verb=AC.createGain();const vg=AC.createGain();vg.gain.value=0.5;[[0.37,0.42],[0.53,0.38],[0.79,0.3]].forEach(([t,fb])=>{const d=AC.createDelay(1),f=AC.createGain(),lp=AC.createBiquadFilter();d.delayTime.value=t;f.gain.value=fb;lp.type='lowpass';lp.frequency.value=2200;verb.connect(d);d.connect(lp).connect(f).connect(d);lp.connect(vg)});vg.connect(master);
+pad();melody();AC.resume();master.gain.linearRampToValueAtTime(vol(),AC.currentTime+4);
+$('amb').classList.add('on');
+}
+/* le son démarre dès l'ouverture si le téléphone l'autorise, sinon au premier toucher */
+try{start()}catch(e){}
+const first=()=>{start();if(AC&&AC.state==='running'){removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true)}};
+addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
+if(S.v!=null)$('vol').value=S.v;
+$('amb').onclick=()=>{const p=$('ambp');p.hidden=!p.hidden;$('amb').setAttribute('aria-expanded',!p.hidden)};
+$('vol').oninput=()=>{S.v=+$('vol').value;if(master)master.gain.setTargetAtTime(vol(),AC.currentTime,0.1);$('amb').classList.toggle('on',S.v>0);clearTimeout($('vol').t);$('vol').t=setTimeout(save,500)};
+
+
+route();
+}
+</script>
+</body>
+</html>
