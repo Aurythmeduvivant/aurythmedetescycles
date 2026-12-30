@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Remise à zéro · workbook mobile</title>
-<meta name="claude:search" content="Workbook de développement personnel à remplir sur téléphone, en 11 jours du solstice au 31 décembre, en quatre étapes : faire le point, recâbler, créer ta vie, la discipline douce, puis une lettre à soi-même. Chaque jour s'ouvre à sa date, avec une minute de respiration guidée, des questions à remplir, une roue de la vie interactive, des tableaux en cartes, 21 rêves, des intentions, des trackers et une page qui rassemble toutes les réponses. Une musique zen douce démarre à l'ouverture, avec un réglage du volume. Tons vert forêt, sauge et terracotta, typographie Cormorant Garamond.">
+<meta name="claude:search" content="Workbook de développement personnel à remplir sur téléphone, en 11 rendez-vous à commencer quand on veut, en quatre étapes : faire le point, recâbler, créer ta vie, la discipline douce, puis une lettre à soi-même. Le jour 1 est ouvert, puis une page s'ouvre chaque jour, avec une minute de respiration guidée, des questions à remplir, une roue de la vie interactive, des tableaux en cartes, 21 rêves, des intentions, des trackers et une page qui rassemble toutes les réponses. Une musique zen douce démarre à l'ouverture, avec un réglage du volume. Tons vert forêt, sauge et terracotta, typographie Cormorant Garamond.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -77,12 +77,12 @@ button{font:inherit;cursor:pointer}
 <section class="hero"><div class="wrap">
 <div class="sun" aria-hidden="true"></div>
 <h1>Remise à zéro</h1>
-<p>11 jours, du solstice au 31 décembre, pour faire le point, recâbler ton mindset et créer l'année que tu veux.</p>
+<p>11 rendez-vous, à la date qui te ressemble, pour faire le point, recâbler ton mindset et créer l'année que tu veux.</p>
 <div class="prog"><i id="bar"></i></div>
 <div class="progt" id="progt"></div>
 </div></section>
 <div class="wrap">
-<p class="note" id="hnote">Chaque jour s'ouvre à sa date. Tes réponses restent sur ce téléphone, rien n'est envoyé ailleurs.</p>
+<p class="note" id="hnote">Commence quand tu veux : le jour 1 t'attend. Ensuite, une nouvelle page s'ouvre chaque jour. Tes réponses restent sur ce téléphone, rien n'est envoyé ailleurs.</p>
 <style>
 .inst{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;position:relative}
 .inst h3{font-size:22px;margin:0 30px 6px 0}
@@ -184,79 +184,85 @@ const STEPS={
 4:['Étape 2 · Recâbler',"Ton cerveau n'est pas figé : il se modifie selon ce que tu répètes. Les neurosciences appellent ça la neuroplasticité. Chaque pensée répétée renforce un chemin, comme un sentier qu'on emprunte souvent. Changer de mindset, c'est tracer de nouveaux sentiers."],
 7:['Étape 3 · Créer ta vie',"Tu as fait le point et changé ton regard. Place à l'année que tu choisis : ta vision, tes rêves, tes objectifs."],
 10:['Étape 4 · La discipline douce',"Tes objectifs sont posés. La discipline douce, ce sont les petites habitudes qui t'en rapprochent chaque jour, en respectant ton énergie au lieu de lutter contre elle."],
-11:['Clôture',"Le dernier jour de l'année, on referme le chemin parcouru avant d'ouvrir le suivant."]};
+11:['Clôture',"Pour ce dernier rendez-vous, on referme le chemin parcouru avant d'ouvrir le suivant."]};
 const D=[null,
-{d:'2026-12-21',dl:['21','déc.'],k:'Faire le point · 21 décembre',t:'Mon état des lieux',
+{dl:['Jour','1'],k:'Faire le point · Jour 1',t:'Mon état des lieux',
  b:"Trois respirations lentes, en expirant plus longtemps que tu n'inspires. Suis le cercle.",
- blocks:[['card',[['q','d1q1',"Dans quel état j'arrive à la fin de cette année ?","Un mot pour mon corps, un pour ma tête, un pour mon cœur."],['q','d1q2',"Qu'est-ce qui me prend le plus d'énergie en ce moment ?"],['q','d1q3',"Qu'est-ce qui m'en donne ?"],['q','d1q4',"Mon année en une phrase honnête"]]],
-  ['card',[['h','Mon intention pour ces 11 jours'],['p',"Une phrase courte, au présent. Par exemple : « Je m'autorise à repartir sur de nouvelles bases. »"],['i','d1int','Mon intention']]]],
+ blocks:[['card',[['q','d1q1',"Dans quel état j'arrive aujourd'hui ?","Un mot pour mon corps, un pour ma tête, un pour mon cœur."],['q','d1q2',"Qu'est-ce qui me prend le plus d'énergie en ce moment ?"],['q','d1q3',"Qu'est-ce qui m'en donne ?"],['q','d1q4',"Mon année en une phrase honnête"]]],
+  ['card',[['h','Mon intention pour ces 11 rendez-vous'],['p',"Une phrase courte, au présent. Par exemple : « Je m'autorise à repartir sur de nouvelles bases. »"],['i','d1int','Mon intention']]]],
  a:['d1act',"Écris ton intention sur un post-it et colle-le là où tu le verras demain matin."]},
-{d:'2026-12-22',dl:['22','déc.'],k:'Faire le point · 22 décembre',t:'Ma roue de la vie',
+{dl:['Jour','2'],k:'Faire le point · Jour 2',t:'Ma roue de la vie',
  lead:"Touche une note de 1 à 10 pour chaque domaine : ta roue se dessine sous tes yeux et te montre où tu te sens nourrie et où ça coince.",
  b:"Ferme les yeux et demande-toi simplement : « comment je vais, vraiment ? » Accueille la première réponse.",
  blocks:[['wheel'],['card',[['q','d2q1',"En amour : qu'est-ce qui me nourrit ? Qu'est-ce que je tolère alors que je ne devrais pas ?"],['q','d2q2',"Au travail : est-ce que ce que je fais a du sens pour moi ? Qu'est-ce qui m'épuise ?"],['q','d2q3',"Mon énergie : à quel moment suis-je la plus vivante ? Qu'est-ce qui me vide ?"],['q','d2q4',"Quel domaine, s'il remontait de 2 points, changerait tout le reste ?"]]]],
  a:['d2act',"Choisis un geste minuscule pour ce domaine, à faire demain."]},
-{d:'2026-12-23',dl:['23','déc.'],k:'Faire le point · 23 décembre',t:'Mon bilan 2026 : fiertés et leçons',
+{dl:['Jour','3'],k:'Faire le point · Jour 3',t:'Mon bilan : fiertés et leçons',
  lead:"Une année se lit en deux colonnes : ce que tu as accompli, et ce que tu as appris.",
- b:"Retrouve un moment de 2026 où tu t'es sentie fière de toi, et laisse la sensation revenir pendant que tu respires.",
+ b:"Retrouve un moment de l'année écoulée où tu t'es sentie fière de toi, et laisse la sensation revenir pendant que tu respires.",
  blocks:[['card',[['h','Mes fiertés'],['q','d3f1',"Mes 5 plus belles réussites de l'année, même petites"],['q','d3f2',"Une qualité que j'ai montrée et que je ne me reconnais pas assez"],['q','d3f3',"Les 3 moments que je veux garder en mémoire"]]],
   ['card',[['h','Mes leçons'],['q','d3l1',"Ce qui ne s'est pas passé comme prévu"],['q','d3l2',"Ce que ça m'a appris sur moi"],['q','d3l3',"Ce que je ferais autrement aujourd'hui"]]],
-  ['card',[['i','d3mot',"En un mot, 2026 a été pour moi l'année de…"]]]],
+  ['card',[['i','d3mot',"En un mot, cette année a été pour moi l'année de…"]]]],
  a:['d3act',"Partage une de tes fiertés avec quelqu'un qui compte pour toi."]},
-{d:'2026-12-24',dl:['24','déc.'],k:'Recâbler · 24 décembre',t:'Entraîner mon regard',
- lead:"Notre cerveau repère plus facilement le négatif que le positif : c'est le biais de négativité, un vieux réflexe de survie. La gratitude est un entraînement pour rééquilibrer. Une page légère, pour le soir du réveillon.",
+{dl:['Jour','4'],k:'Recâbler · Jour 4',t:'Entraîner mon regard',
+ lead:"Notre cerveau repère plus facilement le négatif que le positif : c'est le biais de négativité, un vieux réflexe de survie. La gratitude est un entraînement pour rééquilibrer. Une page légère, à savourer.",
  b:"Une main sur le cœur, respire lentement et pense à une personne que tu aimes.",
- blocks:[['card',[['q','d4q1',"3 personnes qui ont compté cette année, et ce qu'elles m'ont apporté"],['q','d4q2',"3 petits bonheurs du quotidien que je ne veux pas oublier"],['q','d4q3',"Une difficulté de 2026 qui m'a finalement apporté quelque chose"]]]],
- a:['d4act',"Pendant les fêtes, chaque soir, note mentalement 3 choses qui se sont bien passées. C'est ton premier nouveau sentier."]},
-{d:'2026-12-25',dl:['25','déc.'],k:'Recâbler · 25 décembre',t:'Mes croyances',
+ blocks:[['card',[['q','d4q1',"3 personnes qui ont compté cette année, et ce qu'elles m'ont apporté"],['q','d4q2',"3 petits bonheurs du quotidien que je ne veux pas oublier"],['q','d4q3',"Une difficulté de cette année qui m'a finalement apporté quelque chose"]]]],
+ a:['d4act',"Cette semaine, chaque soir, note mentalement 3 choses qui se sont bien passées. C'est ton premier nouveau sentier."]},
+{dl:['Jour','5'],k:'Recâbler · Jour 5',t:'Mes croyances',
  lead:"Une croyance limitante, c'est une phrase qu'on se répète depuis si longtemps qu'on la prend pour la vérité. « Je ne suis pas assez… », « Ce n'est pas pour moi », « Je dois tout gérer seule ».",
  b:"Inspire en haussant les épaules, expire par la bouche en les laissant tomber d'un coup. Trois fois.",
  blocks:[['table','d5t',['En amour','Au travail','Sur mon énergie ou mon corps'],['La phrase que je me répète',"D'où elle vient ?",'Est-ce vraiment vrai ?','Ma nouvelle phrase, plus juste'],'Je transforme mes croyances',"Exemple : « Je n'ai jamais le temps pour moi » devient « Je choisis de me réserver 15 minutes par jour »."],
   ['release']],
- a:['d5act',"Relis ta nouvelle phrase préférée chaque matin jusqu'au 31 décembre."]},
-{d:'2026-12-26',dl:['26','déc.'],k:'Recâbler · 26 décembre',t:'Mes automatismes',
+ a:['d5act',"Relis ta nouvelle phrase préférée chaque matin jusqu'au jour 11."]},
+{dl:['Jour','6'],k:'Recâbler · Jour 6',t:'Mes automatismes',
  lead:"Une grande partie de nos gestes quotidiens se fait en pilote automatique. C'est utile, mais c'est aussi là que se cachent les réactions qui nous desservent : le téléphone au réveil, le oui qui veut dire non, le grignotage quand on est stressée.",
  b:"Respire avec le cercle, puis ferme les yeux. Imagine une situation qui te fait réagir en automatique, et rejoue-la : tu respires, tu marques une pause, tu choisis une autre réponse.",
  blocks:[['table','d6t',['Automatisme 1','Automatisme 2','Automatisme 3'],['Le déclencheur','Ma réaction automatique',"Ce qu'elle me coûte",'La réponse que je choisis'],'Je repère mes automatismes'],
   ['card',[['q','d6q1',"Quel automatisme me vole le plus d'énergie ?"],['q','d6q2',"Quel signal dans mon corps m'indique que je pars en pilote automatique ?"]]]],
  a:['d6act',"Demain, repère une fois ce déclencheur et prends une respiration avant de réagir. Une seule fois suffit pour commencer."]},
-{d:'2026-12-27',dl:['27','déc.'],k:'Créer ta vie · 27 décembre',t:'Ma vision 2027 et mon mot',
- b:"Respire avec le cercle, puis ferme les yeux et imagine-toi un soir de décembre 2027. Tout s'est bien passé. Où es-tu ? Avec qui ? Comment te sens-tu ?",
- blocks:[['card',[['h','Fin 2027, ma vie ressemble à…'],['p','Écris au présent, comme si c\'était déjà vrai.'],['q','d9v1','Amour'],['q','d9v2','Travail'],['q','d9v3','Énergie et santé'],['q','d9v4','Le reste de ma vie']]],
-  ['card',[['i','d9val','Mes 3 valeurs pour guider mes choix en 2027','Par exemple : liberté, sécurité, douceur, audace, famille, créativité, authenticité, sérénité.']]],
+{dl:['Jour','7'],k:'Créer ta vie · Jour 7',t:'Ma vision et mon mot',
+ b:"Respire avec le cercle, puis ferme les yeux et imagine-toi un soir, dans un an. Tout s'est bien passé. Où es-tu ? Avec qui ? Comment te sens-tu ?",
+ blocks:[['card',[['h','Dans un an, ma vie ressemble à…'],['p','Écris au présent, comme si c\'était déjà vrai.'],['q','d9v1','Amour'],['q','d9v2','Travail'],['q','d9v3','Énergie et santé'],['q','d9v4','Le reste de ma vie']]],
+  ['card',[['i','d9val','Mes 3 valeurs pour guider mes choix cette année','Par exemple : liberté, sécurité, douceur, audace, famille, créativité, authenticité, sérénité.']]],
   ['word']],
  a:['d9act',"Mets ton mot en fond d'écran de ton téléphone."]},
-{d:'2026-12-28',dl:['28','déc.'],k:'Créer ta vie · 28 décembre',t:'Mes 21 rêves',
- lead:"21, comme le jour du solstice où ce voyage a commencé. Aujourd'hui, tu rêves en grand, sans limite de temps, d'argent ou de raison. Voyages, expériences, créations, apprentissages, relations, petites folies : tout est permis.",
+{dl:['Jour','8'],k:'Créer ta vie · Jour 8',t:'Mes 21 rêves',
+ lead:"Aujourd'hui, tu rêves en grand, sans limite de temps, d'argent ou de raison. Voyages, expériences, créations, apprentissages, relations, petites folies : tout est permis.",
  b:"Inspire en ouvrant grand les bras, expire en les ramenant sur ton cœur.",
  blocks:[['dreams']],
  a:['d10act',"Ce soir, partage un de tes rêves à voix haute avec quelqu'un. Le dire, c'est déjà commencer."]},
-{d:'2026-12-29',dl:['29','déc.'],k:'Créer ta vie · 29 décembre',t:'Mes 3 objectifs et mon premier pas',
+{dl:['Jour','9'],k:'Créer ta vie · Jour 9',t:'Mes 3 objectifs et mon premier pas',
  lead:"On transforme la vision et les rêves en objectifs concrets. Trois maximum : mieux vaut trois que tu tiens que dix que tu abandonnes en février.",
  b:"Respire en carré : inspire 4 temps, bloque 4 temps, expire 4 temps, bloque 4 temps. Elle apaise et clarifie l'esprit avant de décider.",
- blocks:[['table','d11t',['Objectif 1','Objectif 2','Objectif 3'],['Mon objectif précis et daté','Pourquoi il compte pour moi',"Le rêve ou le domaine qu'il nourrit","Comment je saurai que c'est atteint",'Mon premier pas concret, la première semaine de janvier','Ce qui pourrait me freiner, et ma parade'],'Mes 3 objectifs pour 2027',"Exemple : « prendre soin de moi » devient « marcher 30 minutes, 3 fois par semaine, dès le 5 janvier »."]],
+ blocks:[['table','d11t',['Objectif 1','Objectif 2','Objectif 3'],['Mon objectif précis et daté','Pourquoi il compte pour moi',"Le rêve ou le domaine qu'il nourrit","Comment je saurai que c'est atteint",'Mon premier pas concret, dans les 7 prochains jours','Ce qui pourrait me freiner, et ma parade'],'Mes 3 objectifs de l\'année',"Exemple : « prendre soin de moi » devient « marcher 30 minutes, 3 fois par semaine, dès lundi »."]],
  a:['dobjact',"Note la date de ton premier pas dans ton agenda."]},
-{d:'2026-12-30',dl:['30','déc.'],k:'La discipline douce · 30 décembre',t:'Mes habitudes au service de mes objectifs',
- lead:"Ce n'est pas la motivation du 1er janvier qui fait avancer, ce sont les petites habitudes répétées. Une étude de l'University College London a observé qu'il faut en moyenne 66 jours pour qu'une habitude devienne automatique, avec de grands écarts d'une personne à l'autre. Pour chacun de tes objectifs, choisis l'habitude qui t'en rapproche, et adapte-la à l'énergie de ton cycle.",
+{dl:['Jour','10'],k:'La discipline douce · Jour 10',t:'Mes habitudes au service de mes objectifs',
+ lead:"Ce n'est pas la motivation des premiers jours qui fait avancer, ce sont les petites habitudes répétées. Une étude de l'University College London a observé qu'il faut en moyenne 66 jours pour qu'une habitude devienne automatique, avec de grands écarts d'une personne à l'autre. Pour chacun de tes objectifs, choisis l'habitude qui t'en rapproche, et adapte-la à l'énergie de ton cycle.",
  b:"Assise, relâche ton visage, tes épaules, ton ventre, au rythme de tes expirations.",
  blocks:[['card',[['h','Mes 4 clés'],['ul',["<b>Commencer minuscule</b> : 2 minutes de lecture plutôt qu'un chapitre.","<b>Accrocher à une habitude existante</b> : « Après mon café du matin, je… »","<b>Rendre visible</b> : le livre sur l'oreiller, la gourde sur le bureau.","<b>Ne jamais rater deux fois</b> : un jour manqué arrive, deux jours de suite créent une nouvelle habitude."]]]],
   ['seasons'],['habobj']],
- a:['d7act',"Prépare ce soir ce qu'il faut pour réussir ta première habitude dès le 1er janvier."]},
-{d:'2026-12-31',dl:['31','déc.'],k:'Clôture · 31 décembre',t:'Ma lettre à moi-même',
- lead:"Tu as fait le point, changé ton regard, choisi ta direction et les habitudes qui t'y mènent. Il reste à dire au revoir à 2026, et bonjour à la femme que tu deviens.",
- b:"Inspire en imaginant une lumière douce qui entre en toi, expire en la laissant se répandre. Depuis le solstice, chaque jour gagne un peu de lumière.",
+ a:['d7act',"Prépare ce soir ce qu'il faut pour réussir ta première habitude dès demain."]},
+{dl:['Jour','11'],k:'Clôture · Jour 11',t:'Ma lettre à moi-même',
+ lead:"Tu as fait le point, changé ton regard, choisi ta direction et les habitudes qui t'y mènent. Il reste à dire au revoir à l'année écoulée, et bonjour à la femme que tu deviens.",
+ b:"Inspire en imaginant une lumière douce qui entre en toi, expire en la laissant se répandre.",
  blocks:[['back'],
-  ['card',[['h','Ma lettre à moi-même'],['p','Écris à la femme que tu seras le 31 décembre 2027 : ce que tu lui souhaites, ce dont tu es fière aujourd\'hui, ce que tu promets de faire pour elle. Tu la retrouveras dans « Mes réponses ».'],['q','d11let','Chère moi de fin 2027,','',1]]],
-  ['card',[['h','Merci d\'avoir fait ce chemin'],['p','Ton année commence demain. Ton bonus trackers s\'ouvre le 1er janvier pour t\'accompagner mois après mois. Et je te retrouve sur Instagram, @poerava.sophro.']]]],
- a:['d11act',"Je referme 2026 avec douceur. Je suis prête."]},
-{d:'2027-01-01',dl:['+',''],k:'Bonus offert',t:'Mes trackers 2027',
+  ['card',[['h','Ma lettre à moi-même'],['p','Écris à la femme que tu seras dans un an : ce que tu lui souhaites, ce dont tu es fière aujourd\'hui, ce que tu promets de faire pour elle. Tu la retrouveras dans « Mes réponses ».'],['q','d11let','Chère moi, dans un an,','',1]]],
+  ['card',[['h','Merci d\'avoir fait ce chemin'],['p','Ta nouvelle année commence quand tu le choisis. Ton bonus trackers s\'ouvre demain pour t\'accompagner mois après mois. Et je te retrouve sur Instagram, @poerava.sophro.']]]],
+ a:['d11act',"Je referme ce chapitre avec douceur. Je suis prête."]},
+{dl:['+',''],k:'Bonus offert',t:'Mes trackers 2027',
  lead:"Suis tes habitudes et tes objectifs mois après mois, sans pression. Touche une case pour la cocher.",
  blocks:[['tracker']]}];
 const N=D.length-1;
 
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const isOpen=i=>today()>=pd(D[i].d);
+/* le jour 1 est toujours ouvert ; la date de départ est notée à sa première ouverture, puis un jour s'ouvre par jour */
+const iso=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+if(!S.start&&[S.f,S.w,S.t].some(o=>Object.keys(o).length))S.start='2026-12-21'; /* carnets déjà commencés avec l'ancienne version */
+const openDate=i=>{const d=pd(S.start);d.setDate(d.getDate()+i-1);return d};
+const begin=()=>{if(!S.start){S.start=iso(today());save()}};
+const whenOpen=i=>{if(!S.start)return i===2?'S\'ouvre le lendemain de ton jour 1':'S\'ouvre au fil des jours';const d=openDate(i),n=Math.round((d-today())/864e5);return n===1?'S\'ouvre demain':'S\'ouvre le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er ')};
+const isOpen=i=>i===1||(!!S.start&&today()>=openDate(i));
 const done=i=>{const d=D[i];if(d.a)return !!S.f[d.a[0]];return Object.keys(S.t).length>0};
 
 function list(){
@@ -264,7 +270,7 @@ let h='';
 for(let i=1;i<=N;i++){const d=D[i],o=isOpen(i);
 if(STEPS[i])h+=(i>1?'</div>':'')+`<div class="step">${STEPS[i][0]}</div><div class="days">`;
 if(i===N)h+=`</div><div class="step">Bonus offert</div><div class="days">`;
-h+=`<button class="day${o?(done(i)?' done':''):' lock'}" ${o?`data-go="jour-${i}"`:'disabled'}><span class="date">${d.dl[0]}${d.dl[1]?'<br>'+d.dl[1]:''}</span><span><b>${d.t}</b><small>${o?(done(i)?'Complété':'Ouvert'):'S\'ouvre le '+pd(d.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</small></span></button>`}
+h+=`<button class="day${o?(done(i)?' done':''):' lock'}" ${o?`data-go="jour-${i}"`:'disabled'}><span class="date">${d.dl[0]}${d.dl[1]?'<br>'+d.dl[1]:''}</span><span><b>${d.t}</b><small>${o?(done(i)?'Complété':'Ouvert'):whenOpen(i)}</small></span></button>`}
 $('list').innerHTML=h+'</div>';
 const n=[...Array(N-1)].map((_,i)=>i+1).filter(done).length;
 $('bar').style.width=(n/(N-1)*100)+'%';
@@ -288,12 +294,12 @@ const t=bl[0];
 if(t==='card')return `<div class="card">${bl[1].map(part).join('')}</div>`;
 if(t==='table'){const[,k,rows,cols,title,ex]=bl;return `<div class="card"><h3>${title}</h3>${ex?`<p class="hint">${ex}</p>`:''}${rows.map((r,ri)=>`<div class="row"><h4>${r}</h4>${cols.map((c,ci)=>`<label for="${k}_${ri}_${ci}">${c}</label><textarea id="${k}_${ri}_${ci}" data-k></textarea>`).join('')}</div>`).join('')}</div>`}
 if(t==='wheel')return `<div class="card"><svg class="wheel" id="wheel" viewBox="-170 -170 340 340" role="img" aria-label="Ma roue de la vie"></svg><p class="sum" id="sum"></p></div><div class="card" id="doms"></div>`;
-if(t==='release')return `<div class="card"><h3>Je laisse partir</h3><p class="hint">Écris ici les croyances que tu ne veux pas emporter en 2027. Puis touche le bouton : elles s'envolent, et ne sont gardées nulle part.</p><textarea class="release" id="rel" aria-label="Ce que je laisse partir"></textarea><div class="next"><button class="btn ghost" id="relb">Je laisse partir</button></div></div>`;
+if(t==='release')return `<div class="card"><h3>Je laisse partir</h3><p class="hint">Écris ici les croyances que tu ne veux plus emporter avec toi. Puis touche le bouton : elles s'envolent, et ne sont gardées nulle part.</p><textarea class="release" id="rel" aria-label="Ce que je laisse partir"></textarea><div class="next"><button class="btn ghost" id="relb">Je laisse partir</button></div></div>`;
 if(t==='seasons')return `<div class="card"><h3>Mes 4 saisons intérieures</h3><div class="seasons">${[['Hiver','Règles','Repli, besoin de repos','Version douce : le minimum, avec bienveillance'],['Printemps','Phase folliculaire',"Énergie qui remonte, envie de nouveau","Version élan : je lance, j'essaie"],['Été','Phase ovulatoire','Rayonnement, sociabilité',"Version pleine : je partage, je m'expose"],['Automne','Phase lutéale','Tri, besoin de finir et de ranger','Version ciblée : je termine, je simplifie']].map(s=>`<div class="season"><b>${s[0]}</b><small>${s[1]}</small><p>${s[2]}</p><small>${s[3]}</small></div>`).join('')}</div><p class="hint" style="margin-top:12px">Chaque femme vit ses phases à sa façon. Si tu n'as plus de cycle ou un cycle irrégulier, tu peux suivre les phases de la lune.</p></div>`;
-if(t==='word')return `<div class="card word"><h3>Mon mot pour 2027</h3><p class="hint">Un seul mot qui résume l'énergie que je veux vivre.</p><input type="text" id="d9mot" data-k aria-label="Mon mot pour 2027"></div>`;
-if(t==='dreams')return `<div class="card"><h3>Mes 21 rêves</h3><p class="hint">Touche l'étoile des 3 rêves qui te font le plus vibrer.</p><div class="dreams">${[...Array(21)].map((_,j)=>`<div class="dream"><span>${j+1}</span><input type="text" id="d10r${j}" data-k aria-label="Rêve ${j+1}"><button data-star="${j}" aria-label="Rêve préféré">★</button></div>`).join('')}</div><p class="hint" id="starn" style="margin-top:10px"></p></div><div class="card">${fld('d10q1',"Parmi mes 3 rêves préférés, celui dont je vais me rapprocher en 2027")}</div>`;
-if(t==='habobj')return `<div class="card"><h3>Une habitude pour chaque objectif</h3><p class="hint">Tes objectifs du 29 décembre sont repris ici automatiquement.</p>${[0,1,2].map(j=>{const o=(S.f['d11t_'+j+'_0']||'').trim();return `<div class="row"><h4>${o?esc(o):'Objectif '+(j+1)}</h4>${['Mon habitude','Après… (habitude existante)','Ma version minuscule','Ma version hiver, pour les jours de règles'].map((c,ci)=>`<label for="d7t_${j}_${ci}">${c}</label><textarea id="d7t_${j}_${ci}" data-k></textarea>`).join('')}</div>`}).join('')}</div>`;
-if(t==='back')return `<div class="card"><h3>Le chemin parcouru</h3><p class="hint">Relis ton intention du 21 décembre :</p><p class="quote" id="backq"></p>${fld('d11fin',"Qu'est-ce qui a changé en moi pendant ces 11 jours ?")}</div>`;
+if(t==='word')return `<div class="card word"><h3>Mon mot pour l'année</h3><p class="hint">Un seul mot qui résume l'énergie que je veux vivre.</p><input type="text" id="d9mot" data-k aria-label="Mon mot pour l'année"></div>`;
+if(t==='dreams')return `<div class="card"><h3>Mes 21 rêves</h3><p class="hint">Touche l'étoile des 3 rêves qui te font le plus vibrer.</p><div class="dreams">${[...Array(21)].map((_,j)=>`<div class="dream"><span>${j+1}</span><input type="text" id="d10r${j}" data-k aria-label="Rêve ${j+1}"><button data-star="${j}" aria-label="Rêve préféré">★</button></div>`).join('')}</div><p class="hint" id="starn" style="margin-top:10px"></p></div><div class="card">${fld('d10q1',"Parmi mes 3 rêves préférés, celui dont je vais me rapprocher cette année")}</div>`;
+if(t==='habobj')return `<div class="card"><h3>Une habitude pour chaque objectif</h3><p class="hint">Tes objectifs du jour 9 sont repris ici automatiquement.</p>${[0,1,2].map(j=>{const o=(S.f['d11t_'+j+'_0']||'').trim();return `<div class="row"><h4>${o?esc(o):'Objectif '+(j+1)}</h4>${['Mon habitude','Après… (habitude existante)','Ma version minuscule','Ma version hiver, pour les jours de règles'].map((c,ci)=>`<label for="d7t_${j}_${ci}">${c}</label><textarea id="d7t_${j}_${ci}" data-k></textarea>`).join('')}</div>`}).join('')}</div>`;
+if(t==='back')return `<div class="card"><h3>Le chemin parcouru</h3><p class="hint">Relis ton intention du jour 1 :</p><p class="quote" id="backq"></p>${fld('d11fin',"Qu'est-ce qui a changé en moi pendant ces 11 rendez-vous ?")}</div>`;
 if(t==='tracker')return `<div class="card"><h3>Tracker d'habitudes</h3><label class="q" for="mon">Mois</label><select id="mon">${MONTHS.map((m,j)=>`<option value="${j}">${m} 2027</option>`).join('')}</select><div id="trk"></div></div><div class="card" id="intm"></div><div class="card"><h3>Mon rendez-vous mensuel</h3><p class="hint">Le dernier jour de chaque mois, reprends ta roue de la vie et note à nouveau tes domaines.</p><div class="next"><button class="btn ghost" data-go="jour-2">Ouvrir ma roue de la vie</button></div></div>`;
 return '';
 }
@@ -310,7 +316,7 @@ $('vin').innerHTML=h;
 bind();
 if($('wheel')){doms();wheel()}
 if($('starn'))stars();
-if($('backq'))$('backq').textContent=S.f.d1int?'« '+S.f.d1int+' »':"Tu n'avais pas écrit d'intention le 21 décembre : écris-en une maintenant, pour l'année.";
+if($('backq'))$('backq').textContent=S.f.d1int?'« '+S.f.d1int+' »':"Tu n'avais pas écrit d'intention le jour 1 : écris-en une maintenant, pour l'année.";
 if($('trk'))tracker();
 }
 function bind(){
@@ -408,7 +414,7 @@ function show(h){
 const home=!h;
 $('home').style.display=home?'block':'none';$('view').style.display=home?'none':'block';
 $('back').style.display=home?'none':'inline-block';$('brand').style.display=home?'inline':'none';
-if(home)list();else if(h==='mes-reponses')answers();else{const i=+h.replace('jour-','');if(i>=1&&i<=N&&isOpen(i))render(i);else{location.hash='';return}}
+if(home)list();else if(h==='mes-reponses')answers();else{const i=+h.replace('jour-','');if(i>=1&&i<=N&&isOpen(i)){if(i===1)begin();render(i)}else{location.hash='';return}}
 window.scrollTo(0,0);
 }
 const route=()=>show(location.hash.slice(1));
